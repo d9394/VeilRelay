@@ -1,0 +1,32 @@
+/* 找回密码页（SPA 视图）—— 复用 login.css 的 .auth 容器，这里只补自身的小件 */
+
+.reset .auth__panel { max-width: 460px; }
+
+.reset__loading { margin-top: var(--sp-4); }
+
+.reset__sk {
+  height: 42px;
+  border-radius: var(--r-sm);
+}
+
+.reset__sk--sm {
+  height: 20px;
+  width: 40%;
+}
+
+.reset__row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: var(--sp-2);
+  align-items: center;
+}
+
+.reset .field__hint.danger { color: var(--danger); }
+
+.reset .msg { min-height: 18px; }
+
+.reset__off { margin-top: var(--sp-4); }
+
+@media (max-width: 520px) {
+  .reset__row { grid-template-columns: minmax(0, 1fr); }
+}

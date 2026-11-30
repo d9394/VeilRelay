@@ -1,0 +1,9 @@
+User-agent: *
+Allow: /
+Disallow: /api/
+Disallow: /admin/
+Disallow: /keys
+Disallow: /dashboard
+Disallow: /register
+Disallow: /reset
+Disallow: /playground

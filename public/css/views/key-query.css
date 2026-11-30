@@ -1,0 +1,115 @@
+/* Key 查询页：粘贴地址 → 解析提示 → 状态与余额卡片 */
+.kq { padding-block: clamp(28px, 4vw, 48px) 0; }
+
+.kq__form { margin-bottom: var(--sp-4); }
+.kq__input-row { display: flex; align-items: center; gap: 8px; min-width: 0; }
+.kq__input-row .input { flex: 1 1 auto; min-width: 0; }
+.kq__input-row .btn { flex: none; }
+@media (max-width: 520px) {
+  .kq__input-row { flex-wrap: wrap; }
+  .kq__input-row .input { flex-basis: 100%; }
+  .kq__input-row .btn { width: 100%; }
+}
+
+/* 解析提示：一行等宽小字，认不出来时不占位 */
+.kq__parsed {
+  margin: var(--sp-2) 0 0;
+  font-size: 11.5px;
+  color: var(--muted);
+  overflow-wrap: anywhere;
+}
+
+.kq__result { display: grid; gap: var(--sp-4); }
+.kq__loading { display: grid; }
+.kq__result > .empty { padding-block: clamp(28px, 5vw, 44px); }
+.kq__empty-actions { justify-content: center; margin-top: var(--sp-3); }
+
+.kq-card {
+  display: grid;
+  gap: 14px;
+  padding: 18px;
+  border: 1px solid var(--line);
+  border-radius: var(--r-lg);
+  background: var(--surface);
+  min-width: 0;
+}
+.kq-card:hover { border-color: var(--line-2); }
+
+.kq-card__top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+/* 键值网格：窄屏两列，宽屏按 128px 自动排，不写死断点列数
+   （128 是「减去盒内 14px 内边距后，390px 竖屏仍刚好排两列」的临界值） */
+.kq-card__meta {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 128px), 1fr));
+  gap: 10px;
+  padding: 12px 14px;
+  border: 1px solid var(--line);
+  border-radius: var(--r-md);
+  background: var(--bg-2);
+}
+
+.kq-stat { display: grid; gap: 2px; min-width: 0; }
+.kq-stat__k {
+  font-size: 11px;
+  letter-spacing: .05em;
+  color: var(--muted);
+}
+.kq-stat__v {
+  font-size: 13px;
+  color: var(--text);
+  overflow-wrap: anywhere;
+}
+
+.kq-card__stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 110px), 1fr));
+  gap: 10px;
+  padding: 12px 0;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+}
+
+.kq-quota { display: grid; gap: 10px; }
+.kq-quota__row { display: grid; gap: 5px; }
+.kq-quota__head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 2px 8px;
+  font-size: 11.5px;
+  color: var(--muted);
+}
+.kq-quota__remain { font-size: 11px; color: var(--muted); }
+.kq-quota__note { margin: 0; font-size: 11.5px; color: var(--muted); }
+
+.kq-grant {
+  display: grid;
+  gap: 10px;
+  padding: 12px 14px;
+  border: 1px solid var(--line);
+  border-radius: var(--r-md);
+  background: var(--bg-2);
+}
+.kq-grant__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 120px), 1fr));
+  gap: 10px;
+}
+.kq-grant__note { margin: 0; }
+
+.kq-card__models {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+}
+.kq-card__note,
+.kq-card__state { margin: 0; }

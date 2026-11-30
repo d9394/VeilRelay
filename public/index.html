@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<title>VeilRelay · 帷渡</title>
+<meta name="description" content="VeilRelay · 帷渡 —— 把模型密钥安全托管出去：只分享一条地址，密钥全程加密保存，OpenAI / Anthropic / Gemini 客户端都能直接接入。">
+<meta name="theme-color" content="#0a0a0b" id="meta-theme">
+<link rel="stylesheet" href="/css/veil.css?v=2.5.11">
+<link rel="icon" href="/favicon.svg?v=4" type="image/svg+xml">
+<link rel="alternate icon" href="/favicon.ico?v=4" sizes="any">
+<!-- 每个路由的规范化地址由 app.js 在渲染时改写（同一份外壳服务所有页面） -->
+<link rel="canonical" href="/" id="canonical">
+<script>
+/* 主题启动：首次跟随系统，之后跟随用户设置；在样式解析前写入，避免闪烁 */
+(function () {
+  var t = null;
+  try { t = localStorage.getItem('veil.theme'); } catch (e) {}
+  var q = null;
+  try { q = new URLSearchParams(location.search).get('theme'); } catch (e) {}
+  if (q === 'light' || q === 'dark') t = q;
+  if (t !== 'light' && t !== 'dark') {
+    t = (window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches) ? 'light' : 'dark';
+  }
+  document.documentElement.setAttribute('data-theme', t);
+})();
+</script>
+</head>
+<body>
+<a class="skip" href="#view">跳到主内容</a>
+<div class="progress" id="progress" aria-hidden="true"><span></span></div>
+<header class="nav" id="nav"></header>
+<main class="view" id="view" tabindex="-1"></main>
+<footer class="footer" id="footer"></footer>
+<script src="/js/icons.js?v=2.5.11"></script>
+<script src="/js/api.js?v=2.5.11"></script>
+<script src="/js/ui.js?v=2.5.11"></script>
+<script src="/js/events.js?v=2.5.11"></script>
+<script type="module" src="/js/pow-autowire.js?v=2.5.11"></script>
+<script type="module" src="/js/app.js?v=2.5.11"></script>
+</body>
+</html>

@@ -1,0 +1,32 @@
+<section class="section section--tight kq">
+  <div class="wrap">
+    <div class="page-head">
+      <div>
+        <p class="eyebrow">lookup</p>
+        <h1>Key 查询</h1>
+        <p>粘贴托管地址或红包授权地址，查看这条 Key 是否还能用、还剩多少额度。地址只随本次请求提交，不会写进页面链接。</p>
+      </div>
+      <div class="row row--tight">
+        <button class="btn btn--sm btn--ghost" id="kq-reload" type="button" disabled>
+          <span data-icon="refresh"></span><span>刷新</span>
+        </button>
+        <a class="btn btn--sm btn--ghost" href="/keys">我的密钥</a>
+      </div>
+    </div>
+
+    <form class="card kq__form" id="kq-form" autocomplete="off" novalidate>
+      <div class="field">
+        <label class="field__label" for="kq-input">托管地址、红包地址或 slug</label>
+        <div class="kq__input-row">
+          <input class="input mono" id="kq-input" name="q" type="text" spellcheck="false"
+                 placeholder="/u/用户名/红包ID/slug" aria-describedby="kq-hint">
+          <button class="btn btn--primary" id="kq-submit" type="submit">查询</button>
+        </div>
+        <p class="field__hint" id="kq-hint">支持完整地址、站内路径与「用户名/slug」。只填 slug 时查的是你自己的 Key。</p>
+      </div>
+      <p class="kq__parsed" id="kq-parsed" aria-live="polite"></p>
+    </form>
+
+    <div class="kq__result" id="kq-result" aria-live="polite"></div>
+  </div>
+</section>

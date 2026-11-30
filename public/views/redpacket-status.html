@@ -1,0 +1,24 @@
+<section class="section section--tight rps">
+  <div class="wrap">
+    <div class="page-head">
+      <div>
+        <p class="eyebrow">red packet</p>
+        <h1 id="rps-title">红包状态</h1>
+        <p class="small dim" id="rps-sub"></p>
+      </div>
+      <div class="row row--tight">
+        <a class="btn btn--sm btn--ghost" href="/redpackets">
+          <span data-icon="arrowRight"></span><span>返回列表</span>
+        </a>
+        <button class="btn btn--sm btn--ghost" id="rps-reload" type="button">
+          <span data-icon="refresh"></span><span>刷新</span>
+        </button>
+        <button class="btn btn--sm btn--ghost" id="rps-copy" type="button">复制领取链接</button>
+      </div>
+    </div>
+
+    <div class="rps__summary" id="rps-summary"></div>
+    <div class="rps__meta" id="rps-meta"></div>
+    <div class="rps__list" id="rps-list" aria-live="polite"></div>
+  </div>
+</section>

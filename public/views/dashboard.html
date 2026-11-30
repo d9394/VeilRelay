@@ -1,0 +1,216 @@
+<section class="section section--tight dash">
+  <div class="wrap">
+    <div class="page-head">
+      <div>
+        <p class="eyebrow">dashboard</p>
+        <h1>控制台</h1>
+        <p id="dash-welcome">正在读取你的账号…</p>
+      </div>
+      <div class="row row--tight">
+        <a class="btn btn--sm" href="/keys">管理密钥</a>
+        <a class="btn btn--sm btn--primary" href="/keys#create">创建 Key</a>
+      </div>
+    </div>
+
+    <div class="dash__bar">
+      <div class="dash__bar-title">
+        <p class="eyebrow mb-1">usage</p>
+        <h2 class="dash__h2">我的用量</h2>
+      </div>
+      <div class="seg" id="dash-window" role="tablist" aria-label="统计时间窗">
+        <button class="seg__item" type="button" role="tab" data-value="24h" aria-selected="true">24 小时</button>
+        <button class="seg__item" type="button" role="tab" data-value="3d" aria-selected="false">3 天</button>
+        <button class="seg__item" type="button" role="tab" data-value="7d" aria-selected="false">7 天</button>
+        <button class="seg__item" type="button" role="tab" data-value="all" aria-selected="false">累计</button>
+      </div>
+    </div>
+
+    <div class="dash__kpis" id="dash-kpis">
+      <div class="dash__kpi">
+        <span class="dash__kpi-label">输入 tokens（含缓存）</span>
+        <span class="dash__kpi-value nums" id="kpi-in">—</span>
+        <span class="dash__kpi-foot" id="kpi-in-foot">—</span>
+      </div>
+      <div class="dash__kpi">
+        <span class="dash__kpi-label">输出 tokens</span>
+        <span class="dash__kpi-value nums" id="kpi-out">—</span>
+        <span class="dash__kpi-foot" id="kpi-out-foot">—</span>
+      </div>
+      <div class="dash__kpi">
+        <span class="dash__kpi-label">缓存 tokens</span>
+        <span class="dash__kpi-value nums" id="kpi-cache">—</span>
+        <span class="dash__kpi-foot" id="kpi-cache-foot">—</span>
+      </div>
+      <div class="dash__kpi dash__kpi--accent">
+        <span class="dash__kpi-label">花费</span>
+        <span class="dash__kpi-value nums" id="kpi-cost">—</span>
+        <span class="dash__kpi-foot" id="kpi-cost-foot">—</span>
+      </div>
+    </div>
+    <p class="tiny dim mt-2 mb-0" id="dash-kpis-note">输入含缓存命中；缓存是输入的一部分，单列展示。</p>
+
+    <section class="card dash__chart-card" aria-labelledby="dash-trend-title">
+      <div class="card__head">
+        <div>
+          <p class="eyebrow">trend</p>
+          <h3 class="card__title mt-2" id="dash-trend-title">token 趋势</h3>
+          <p class="card__sub" id="dash-chart-sub">最近 24 小时，按小时聚合</p>
+        </div>
+        <div class="dash__legend" aria-hidden="true">
+          <span class="dash__legend-item"><i class="dash__swatch"></i>输入（含缓存）</span>
+          <span class="dash__legend-item"><i class="dash__swatch dash__swatch--out"></i>输出</span>
+        </div>
+      </div>
+      <div class="dash__chart" id="dash-chart" role="img" aria-label="输入与输出 token 随时间的走势">
+        <p class="tiny dim mb-0">读取中…</p>
+      </div>
+      <div class="dash__axis" id="dash-axis"></div>
+      <p class="tiny dim mb-0" id="dash-chart-note">曲线只反映你自己的调用；金额按创建 Key 时填写的价格表折算。</p>
+    </section>
+
+    <div class="grid grid--2 dash__mid">
+      <section class="card" aria-labelledby="dash-points-title">
+        <div class="card__head">
+          <div>
+            <p class="eyebrow">points</p>
+            <h3 class="card__title mt-2" id="dash-points-title">积分</h3>
+            <p class="card__sub">签到攒积分，积分换 Key 与邀请码。</p>
+          </div>
+          <span class="badge" id="dash-checkin-badge">—</span>
+        </div>
+
+        <div class="dash__points">
+          <div class="dash__points-num">
+            <b class="nums" id="dash-points">—</b>
+            <span>积分余额</span>
+          </div>
+          <div class="dash__points-act">
+            <button class="btn btn--primary btn--block" id="dash-checkin" type="button">每日签到</button>
+            <p class="tiny dim mt-2 mb-0" id="dash-checkin-note">签到随机得 10–30 分；创建 Key 10 分，生成邀请码 100 分。</p>
+            <p class="tiny dim mb-0" id="dash-countdown"></p>
+          </div>
+        </div>
+
+        <div class="divider"></div>
+
+        <div class="dash__redeem">
+          <label class="field__label" for="dash-redeem">兑换码</label>
+          <div class="dash__redeem-row">
+            <input class="input" id="dash-redeem" type="text" autocomplete="off" spellcheck="false"
+              autocapitalize="off" placeholder="输入兑换码">
+            <button class="btn btn--primary" id="dash-redeem-btn" type="button">兑换</button>
+          </div>
+          <p class="tiny dim mt-2 mb-0" id="dash-redeem-hint">兑换码由管理员发放，兑换后积分立即到账。</p>
+        </div>
+
+        <div class="divider"></div>
+
+        <div class="row row--between mb-2">
+          <span class="tiny dim">积分流水</span>
+          <a class="tiny link" href="/keys#create">用积分创建 Key</a>
+        </div>
+        <ul class="dash__log" id="dash-points-log">
+          <li class="tiny dim">暂无记录</li>
+        </ul>
+      </section>
+
+      <section class="card" aria-labelledby="dash-account-title">
+        <div class="card__head">
+          <div>
+            <p class="eyebrow">account</p>
+            <h3 class="card__title mt-2" id="dash-account-title">账号</h3>
+            <p class="card__sub">用户名会出现在托管地址里。</p>
+          </div>
+          <span class="badge" id="dash-role">—</span>
+        </div>
+
+        <dl class="dash__meta">
+          <div class="dash__meta-row"><dt>用户名</dt><dd class="mono small" id="dash-username">—</dd></div>
+          <div class="dash__meta-row"><dt>邮箱</dt><dd class="small break" id="dash-email">—</dd></div>
+          <div class="dash__meta-row"><dt>用户 ID</dt><dd class="mono tiny break" id="dash-userid">—</dd></div>
+          <div class="dash__meta-row"><dt>注册时间</dt><dd class="small" id="dash-created">—</dd></div>
+          <div class="dash__meta-row"><dt>最近调用</dt><dd class="small" id="dash-lastproxy">—</dd></div>
+        </dl>
+
+        <div class="divider"></div>
+
+        <div class="stack">
+          <button class="btn btn--block" id="dash-profile" type="button">修改用户名 / 密码</button>
+          <button class="btn btn--block" id="dash-email-manage" type="button">绑定 / 换绑邮箱</button>
+          <button class="btn btn--ghost btn--block" id="dash-logout" type="button">退出登录</button>
+        </div>
+        <p class="tiny dim mt-3 mb-0">改密后，该账号在其它设备上的登录会立即失效，当前这台保持在线。</p>
+        <p class="tiny dim mb-0">绑定邮箱后，它既是找回密码的凭据，也能作为登录账号（可用邮箱 + 验证码免密登录）；未绑定邮箱的账号需联系管理员重置密码。</p>
+      </section>
+    </div>
+
+    <section class="card mt-5" aria-labelledby="dash-keys-title">
+      <div class="card__head">
+        <div>
+          <p class="eyebrow">keys</p>
+          <h3 class="card__title mt-2" id="dash-keys-title">我的 Key</h3>
+          <p class="card__sub">每张卡片按当前时间窗显示用量。</p>
+        </div>
+        <div class="row row--tight">
+          <a class="btn btn--sm" href="/keys">查看全部</a>
+          <a class="btn btn--sm btn--primary" href="/keys#create">新建</a>
+        </div>
+      </div>
+      <div class="dash__keys" id="dash-keys">
+        <p class="tiny dim mb-0">读取中…</p>
+      </div>
+    </section>
+
+    <section class="card mt-5" aria-labelledby="dash-tokens-title">
+      <div class="card__head">
+        <div>
+          <p class="eyebrow">tokens</p>
+          <h3 class="card__title mt-2" id="dash-tokens-title">访问令牌</h3>
+          <p class="card__sub">给脚本或程序用的 API 令牌。网页登录是独立会话，不占这里的 5 个名额，也不显示在列表里。</p>
+        </div>
+        <button class="btn btn--sm btn--primary" id="dash-token-new" type="button">创建令牌</button>
+      </div>
+      <div class="table-scroll">
+        <table class="tbl tbl--stack">
+          <thead>
+            <tr><th>标识</th><th>权限</th><th>创建</th><th>到期</th><th class="actions">操作</th></tr>
+          </thead>
+          <tbody id="dash-tokens">
+            <tr><td colspan="5" class="dim small">读取中…</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="tiny dim mt-3 mb-0">令牌明文只在创建时显示一次；撤销后立即失效。</p>
+    </section>
+
+    <section class="card mt-5" aria-labelledby="dash-invites-title">
+      <div class="card__head">
+        <div>
+          <p class="eyebrow">invites</p>
+          <h3 class="card__title mt-2" id="dash-invites-title">邀请码</h3>
+          <p class="card__sub" id="dash-invites-sub">每枚邀请码一次性、可随时撤销；普通用户生成一枚消耗 100 积分。</p>
+        </div>
+        <div class="row row--tight">
+          <select class="select dash__ttl" id="dash-invite-ttl" aria-label="邀请码有效期">
+            <option value="24">1 天</option>
+            <option value="72" selected>3 天</option>
+            <option value="168">7 天</option>
+            <option value="720">30 天</option>
+          </select>
+          <button class="btn btn--sm btn--primary" id="dash-invite-new" type="button">生成邀请码</button>
+        </div>
+      </div>
+      <div class="table-scroll">
+        <table class="tbl tbl--stack">
+          <thead>
+            <tr><th>邀请码</th><th>来源</th><th>状态</th><th>到期</th><th class="actions">操作</th></tr>
+          </thead>
+          <tbody id="dash-invites">
+            <tr><td colspan="5" class="dim small">读取中…</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="tiny dim mt-3 mb-0" id="dash-invites-note">把邀请链接（<span class="mono">/register?aff=…</span>）发给对方，打开后邀请码会自动填入；也可以只发码。</p>
+    </section>
+  </div>
+</section>

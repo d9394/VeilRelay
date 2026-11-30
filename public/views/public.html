@@ -1,0 +1,63 @@
+<section class="section section--tight pub">
+  <div class="wrap">
+    <div class="page-head">
+      <div>
+        <p class="eyebrow">public keys</p>
+        <h1>公开 Key</h1>
+        <p>把一条 Key 的托管地址放到这里，任何人都能复制地址直接调用；额度、到期时间与模型范围仍由你控制，随时可以收回。</p>
+      </div>
+      <div class="row row--tight">
+        <a class="btn btn--sm" href="/keys">我的密钥</a>
+        <button class="btn btn--sm btn--ghost" id="pub-reload" type="button">
+          <span data-icon="refresh"></span><span>刷新</span>
+        </button>
+      </div>
+    </div>
+
+    <div class="pub__publish" id="pub-publish" hidden>
+      <div class="card">
+        <div class="card__head">
+          <div>
+            <h2 class="card__title">公开一条 Key</h2>
+            <p class="card__sub">填写创建 Key 时设置的 slug。slug 会出现在公开地址里，等于把这条地址的使用权交出去。</p>
+          </div>
+          <span class="badge badge--muted">凭 slug 公开</span>
+        </div>
+        <form class="stack" id="pub-form" novalidate>
+          <div class="field-row field-row--2">
+            <label class="field">
+              <span class="field__label">slug</span>
+              <input class="input" id="pub-slug" autocomplete="off" spellcheck="false" placeholder="创建 Key 时设置的 slug">
+              <span class="field__hint">只匹配你自己名下的 Key；填错不会透露任何信息。</span>
+            </label>
+            <label class="field">
+              <span class="field__label">备注（可选）</span>
+              <input class="input" id="pub-note" maxlength="120" placeholder="例如：给群友试用，额度用完为止">
+            </label>
+          </div>
+          <label class="switch"><input type="checkbox" id="pub-show-quota" checked><span class="switch__track"></span>
+            <span>公开剩余额度（还有多少 token / 金额 / 次数，别人也能看到）</span></label>
+          <p class="callout callout--warn mb-0">公开后这条地址会出现在下面的列表里。任何拿到地址的人都能用你的 Key 调用上游，消耗的是你的额度；不想公开了点该条目的「取消公开」。</p>
+          <div class="row row--end"><button class="btn btn--primary" id="pub-submit" type="submit">公开到列表</button></div>
+        </form>
+      </div>
+    </div>
+
+    <div class="callout" id="pub-anon" hidden>
+      <p class="mb-0">下面的地址都是别人公开出来的，复制就能用，不需要登录。你也可以<a class="link" href="/login?next=%2Fpublic">登录</a>后公开自己的 Key。</p>
+    </div>
+
+    <div class="pub__toolbar">
+      <label class="field pub__search">
+        <span class="sr-only">搜索公开 Key</span>
+        <input class="input" id="pub-search" type="search" autocomplete="off" placeholder="搜索用户名、备注或模型">
+      </label>
+      <p class="small dim mb-0" id="pub-count"></p>
+    </div>
+
+    <div class="pub__mine" id="pub-mine" hidden></div>
+    <div id="pub-pager" hidden></div>
+    <div class="pub__list" id="pub-list" aria-live="polite"></div>
+    <div id="pub-pager-foot" hidden></div>
+  </div>
+</section>

@@ -1,0 +1,239 @@
+<section class="section home-hero">
+  <div class="wrap home-hero__grid">
+    <div class="home-hero__copy">
+      <p class="eyebrow">安全托管 · 四协议通用</p>
+      <h1 class="home-hero__title">把密钥藏进<br>一道帷幕之后</h1>
+      <p class="lead home-hero__lead">无需把上游地址与真实密钥一同交出。VeilRelay 只提供一条专属地址，地址末段即解封口令，密钥写入存储前已是密文。</p>
+      <div class="row home-hero__cta">
+        <a class="btn btn--primary btn--lg" href="/register">开始使用<span class="btn__ico" data-icon="arrowRight"></span></a>
+        <a class="btn btn--lg" href="/docs">阅读文档</a>
+      </div>
+      <ul class="home-hero__facts">
+        <li>全程加密</li>
+        <li>口令解封</li>
+        <li>无需改造客户端</li>
+        <li>OpenAI · Anthropic · Gemini</li>
+      </ul>
+    </div>
+
+    <div class="home-hero__art" aria-hidden="true">
+      <div class="art__mesh">
+        <span class="art__rows"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
+        <span class="art__cols"><i></i><i></i><i></i><i></i><i></i></span>
+      </div>
+      <div class="art__frame">
+        <div class="art__node">
+          <span class="art__label">你的客户端</span>
+          <span class="art__tag">公开地址</span>
+          <code class="art__value">/u/alice/9f2qx7kd…</code>
+        </div>
+        <div class="art__link"><span>只认 slug</span></div>
+        <div class="art__node art__node--veil">
+          <span class="art__label">VEIL / 帷渡</span>
+          <span class="art__tag art__tag--accent">密文</span>
+          <code class="art__value">用 slug 现场解封 · 鉴权 · 计量</code>
+        </div>
+        <div class="art__link"><span>协议互译 · 转发</span></div>
+        <div class="art__node">
+          <span class="art__label">供应商</span>
+          <span class="art__tag">真 key 在这里</span>
+          <code class="art__value">api.your-provider.com</code>
+        </div>
+      </div>
+      <p class="art__note">slug 派生密钥 · 不存明文 · 无主密钥</p>
+    </div>
+  </div>
+</section>
+
+<section class="section--tight home-stats">
+  <div class="wrap">
+    <div class="stats" id="home-stats">
+      <div class="stats__cell">
+        <span class="stats__k">累计 tokens</span>
+        <span class="stats__v nums" data-stat="lifetime.tokens">—</span>
+        <span class="stats__n">输入（含缓存）+ 输出</span>
+      </div>
+      <div class="stats__cell">
+        <span class="stats__k">累计请求</span>
+        <span class="stats__v nums" data-stat="counters.requests">—</span>
+        <span class="stats__n" data-note="lifetime.requests">—</span>
+      </div>
+      <div class="stats__cell">
+        <span class="stats__k">24h tokens</span>
+        <span class="stats__v nums" data-stat="last24h.tokens">—</span>
+        <span class="stats__n">最近 24 小时</span>
+      </div>
+      <div class="stats__cell">
+        <span class="stats__k">24h 请求</span>
+        <span class="stats__v nums" data-stat="last24h.requests">—</span>
+        <span class="stats__n">最近 24 小时</span>
+      </div>
+    </div>
+    <p class="stats__foot"><span class="stats__dot"></span>平台聚合流量 · 不含任何用户或 Key 维度信息<span class="stats__time" id="home-stats-time"></span></p>
+  </div>
+</section>
+
+<section class="section section--line">
+  <div class="wrap">
+    <div class="section__head">
+      <p class="eyebrow">能力</p>
+      <h2>把密钥交出去，但不交出密钥</h2>
+      <p>加密托管、单一入口、协议互译与配额控制，全部围绕这一件事安排。</p>
+    </div>
+    <div class="grid grid--3 features">
+      <article class="card card--hover feature">
+        <span class="feature__ico" data-icon="shield"></span>
+        <h3 class="feature__title">密钥加密托管</h3>
+        <p class="feature__text">上游密钥以 AES-256-GCM 保存；解封钥匙由 slug 现场派生，不写入存储，也不进入日志。</p>
+      </article>
+      <article class="card card--hover feature">
+        <span class="feature__ico" data-icon="globe"></span>
+        <h3 class="feature__title">一条地址接入</h3>
+        <p class="feature__text">只分享 <code>/u/&lt;用户名&gt;/&lt;slug&gt;</code> 这一条地址，客户端照常填 Base URL，上游地址留在帷幕后。</p>
+      </article>
+      <article class="card card--hover feature">
+        <span class="feature__ico" data-icon="code"></span>
+        <h3 class="feature__title">协议互译</h3>
+        <p class="feature__text">OpenAI、Anthropic、Gemini 三种请求格式在服务端互译，同一把 Key 可被不同客户端复用。</p>
+      </article>
+      <article class="card card--hover feature">
+        <span class="feature__ico" data-icon="chart"></span>
+        <h3 class="feature__title">用量与限额</h3>
+        <p class="feature__text">按天、按 Key、按模型拆分 token 与花费；每把 Key 可单独设定 RPM、TPM 与总量额度。</p>
+      </article>
+      <article class="card card--hover feature">
+        <span class="feature__ico" data-icon="coins"></span>
+        <h3 class="feature__title">积分与邀请</h3>
+        <p class="feature__text">签到与邀请可获得积分，兑换码由管理员统一发放；创建 Key 消耗 10 积分。</p>
+      </article>
+      <article class="card card--hover feature">
+        <span class="feature__ico" data-icon="lock"></span>
+        <h3 class="feature__title">审计与隐私</h3>
+        <p class="feature__text">只记录请求时间、状态码与 token 数，不保存对话内容。</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="section section--line">
+  <div class="wrap">
+    <div class="section__head">
+      <p class="eyebrow">工作原理</p>
+      <h2>四步完成接入</h2>
+      <p>从注册到发出第一条请求，一般不超过五分钟。</p>
+    </div>
+    <ol class="steps">
+      <li class="step">
+        <span class="step__num">01</span>
+        <h3 class="step__title">注册账号</h3>
+        <p class="step__text">用邀请码注册，账号即刻可用，并获赠起步积分。</p>
+      </li>
+      <li class="step">
+        <span class="step__num">02</span>
+        <h3 class="step__title">创建 Key</h3>
+        <p class="step__text">填入上游地址与真 key，设定 slug、限流与总额度，提交即加密入库。</p>
+      </li>
+      <li class="step">
+        <span class="step__num">03</span>
+        <h3 class="step__title">拿到托管地址</h3>
+        <p class="step__text">得到 <code>/u/&lt;用户名&gt;/&lt;slug&gt;</code>，最后一段就是开门口令。</p>
+      </li>
+      <li class="step">
+        <span class="step__num">04</span>
+        <h3 class="step__title">客户端照常调用</h3>
+        <p class="step__text">Base URL 换成托管地址，其余参数不动，用量与限额自动生效。</p>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<section class="section section--line">
+  <div class="wrap">
+    <div class="section__head">
+      <p class="eyebrow">协议</p>
+      <h2>三种客户端，同一条地址</h2>
+      <p>协议差异在服务端抹平，余额与用量统一计量。</p>
+    </div>
+    <div class="grid grid--3">
+      <article class="card proto">
+        <div class="proto__head">
+          <h3 class="proto__name">OpenAI</h3>
+          <span class="badge badge--muted">chat · responses</span>
+        </div>
+        <p class="proto__path mono">/v1/chat/completions · /v1/responses</p>
+        <p class="proto__text">兼容 OpenAI SDK 与常见第三方客户端，模型名沿用上游；Responses API（Codex 等）同样可用。</p>
+      </article>
+      <article class="card proto">
+        <div class="proto__head">
+          <h3 class="proto__name">Anthropic</h3>
+          <span class="badge badge--muted">messages</span>
+        </div>
+        <p class="proto__path mono">/v1/messages</p>
+        <p class="proto__text">支持 <code>x-api-key</code> 与 <code>anthropic-version</code> 请求头，流式与非流式均可。</p>
+      </article>
+      <article class="card proto">
+        <div class="proto__head">
+          <h3 class="proto__name">Gemini</h3>
+          <span class="badge badge--muted">generateContent</span>
+        </div>
+        <p class="proto__path mono">/v1beta/models/{model}:generateContent</p>
+        <p class="proto__text">路径与参数按 Gemini 原生格式解析，鉴权仍走托管地址。</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="section section--line">
+  <div class="wrap home-security">
+    <div class="home-security__head">
+      <p class="eyebrow">安全承诺</p>
+      <h2>密钥落库时已是密文</h2>
+      <p class="lead">没有主密钥，没有明文副本，也没有可被拖走的对话记录。</p>
+    </div>
+    <ul class="home-security__list">
+      <li class="home-security__item">
+        <span class="home-security__ico" data-icon="shieldCheck"></span>
+        <div class="home-security__body">
+          <b>AES-256-GCM</b>
+          <p>上游密钥以认证加密保存，密文与口令哈希分离存放，任何一处单独泄露都无法还原。</p>
+        </div>
+      </li>
+      <li class="home-security__item">
+        <span class="home-security__ico" data-icon="key"></span>
+        <div class="home-security__body">
+          <b>slug 派生密钥</b>
+          <p>解密钥匙由 slug 现场派生，用完即弃：请求到达时才解封，转发结束即释放。</p>
+        </div>
+      </li>
+      <li class="home-security__item">
+        <span class="home-security__ico" data-icon="lock"></span>
+        <div class="home-security__body">
+          <b>不存明文</b>
+          <p>服务端不保留上游密钥明文，也不设主密钥；数据库里只有密文与口令哈希。</p>
+        </div>
+      </li>
+      <li class="home-security__item">
+        <span class="home-security__ico" data-icon="eye"></span>
+        <div class="home-security__body">
+          <b>不记对话</b>
+          <p>只统计请求时间、状态码与 token 用量，请求与响应正文不写入日志、不落盘。</p>
+        </div>
+      </li>
+    </ul>
+  </div>
+</section>
+
+<section class="section section--line">
+  <div class="wrap">
+    <div class="home-cta">
+      <div class="home-cta__copy">
+        <h2>将密钥托管到帷渡</h2>
+        <p>注册后创建一把 Key，客户端只需修改 Base URL。创建 Key 消耗 10 积分，注册时赠送。</p>
+      </div>
+      <div class="row home-cta__actions">
+        <a class="btn btn--primary btn--lg" href="/register">开始使用</a>
+        <a class="btn btn--lg" href="/docs">阅读文档</a>
+      </div>
+    </div>
+  </div>
+</section>

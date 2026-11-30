@@ -1,0 +1,101 @@
+/* 领红包（匿名页）：一张居中的卡片，先看信息，再人机验证领取 */
+.rp-claim { padding-block: clamp(32px, 8vw, 96px); }
+
+.rp-claim__wrap {
+  display: flex;
+  justify-content: center;
+}
+
+.rp-claim__card {
+  width: 100%;
+  max-width: 520px;
+  display: grid;
+  gap: 16px;
+  padding: clamp(20px, 4vw, 32px);
+  border: 1px solid var(--line);
+  border-radius: var(--r-xl);
+  background: var(--surface);
+  min-width: 0;
+}
+
+.rp-claim__title {
+  margin: 4px 0 0;
+  font-size: clamp(20px, 4vw, 26px);
+  font-weight: 300;
+  letter-spacing: -0.01em;
+}
+
+.rp-claim__meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.rp-claim__amount {
+  display: grid;
+  gap: 4px;
+  padding: 16px;
+  border: 1px dashed var(--accent);
+  border-radius: var(--r-md);
+  background: var(--accent-soft);
+  min-width: 0;
+}
+.rp-claim__amount-k { font-size: 11.5px; color: var(--text-2); }
+.rp-claim__amount strong {
+  font-size: clamp(24px, 6vw, 32px);
+  font-weight: 300;
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
+  color: var(--text);
+  overflow-wrap: anywhere;
+}
+.rp-claim__amount-sub { font-size: 11.5px; color: var(--text-2); }
+
+.rp-claim__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-top: var(--sp-3);
+}
+
+.rp-claim__result {
+  display: grid;
+  gap: 10px;
+  min-width: 0;
+}
+.rp-claim__result .code { align-items: flex-start; }
+.rp-claim__result .code > span {
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+.rp-claim__hint {
+  margin: 0;
+  font-size: 11.5px;
+  color: var(--muted);
+  line-height: 1.6;
+}
+
+/* 删除声明：地址只显示一次、到期删除、空闲失效 */
+.rp-claim__notice {
+  margin: 0;
+  padding: 10px 12px;
+  border: 1px solid var(--line);
+  border-radius: var(--r-md);
+  background: var(--surface-2);
+  font-size: 11.5px;
+  line-height: 1.6;
+  color: var(--text-2);
+}
+
+/* 人机验证按钮的三态：忙 / 通过 / 待验证（组件只改 class，样式在这里补） */
+#rpc-cap-btn.is-busy { opacity: 0.65; }
+#rpc-cap-btn.is-ok {
+  color: var(--ok);
+  border-color: var(--ok);
+}
+
+#rpc-loading { display: grid; gap: 10px; }
+#rpc-error { display: grid; gap: 10px; justify-items: start; }

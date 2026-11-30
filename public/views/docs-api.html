@@ -1,0 +1,131 @@
+<section class="section docs-page">
+  <div class="wrap">
+    <div class="docs">
+      <aside class="docs__side">
+        <div class="docs__pages" id="docs-pages" role="navigation" aria-label="文档分页"></div>
+        <div class="docs__toc" id="docs-toc" role="navigation" aria-label="本页目录">
+          <p class="docs__toc-title">本页</p>
+          <div class="docs__toc-list table-scroll" id="docs-toc-list"></div>
+        </div>
+      </aside>
+
+      <article class="doc">
+        <header class="docs__intro">
+          <p class="eyebrow">文档 · API 参考</p>
+          <h1>API 参考</h1>
+          <p class="lead">
+            本页供脚本与程序调用参考，界面操作无需阅读本页。示例中的站点地址会自动替换为当前访问地址，
+            鉴权使用 <code>Authorization: Bearer &lt;token&gt;</code>；错误响应只返回错误代号，含义见末节。
+          </p>
+          <p class="small dim">短地址 <span class="mono">/api</span> 与 <span class="mono">/api.html</span> 都会跳到这里。</p>
+        </header>
+
+        <h2 id="api">鉴权与调用示例</h2>
+        <div class="docs__code">
+          <div class="docs__code-top">
+            <button class="btn btn--sm btn--ghost" type="button" data-copy="c3">复制</button>
+          </div>
+          <pre class="pre"><code id="c3"># SITE 会自动替换为当前访问地址
+SITE='https://你的站点地址'
+
+# 登录（密码登录要先过人机验证：先取挑战、解出 nonce，再随请求提交）
+# 取票：curl "$SITE/api/auth/captcha"   →  {captchaId, challenge, difficulty, expiresAt}
+# 解题：找最小的 nonce 使 sha256(challenge + ":" + nonce) 前导 difficulty 个 0
+curl -X POST "$SITE/api/auth/login" \
+  -H 'content-type: application/json' \
+  -d '{"username":"alice","password":"********",
+       "captchaId":"&lt;captchaId&gt;",
+       "captchaAnswer":"&lt;解出来的 nonce&gt;",
+       "captchaEnv":{"ua":"&lt;浏览器 UA&gt;","webdriver":false,"headless":false,
+                     "languages":["zh-CN"],"hardwareConcurrency":8,"platform":"Win32"}}'
+
+# 创建 Key（10 积分）
+curl -X POST "$SITE/api/keys" \
+  -H "authorization: Bearer $TOKEN" -H 'content-type: application/json' \
+  -d '{"slug":"9fQ2x7Kd4m","baseUrl":"https://api.openai.com",
+       "originalKey":"sk-...","protocolFormat":"openai","ttlHours":24,
+       "totalLimit":{"maxTokens":1000000,"maxCost":5,"maxRequests":10000},
+       "modelPolicy":{"mode":"whitelist","models":["gpt-4o-mini"]}}'
+
+# 重置累计用量（需要该 Key 的 slug）
+curl -X POST "$SITE/api/keys/&lt;keyId&gt;/reset-usage" \
+  -H "authorization: Bearer $TOKEN" -H 'content-type: application/json' \
+  -d '{"slug":"9fQ2x7Kd4m"}'
+
+# 用兑换码加积分
+curl -X POST "$SITE/api/points/redeem" \
+  -H "authorization: Bearer $TOKEN" -H 'content-type: application/json' \
+  -d '{"code":"&lt;兑换码&gt;"}'
+
+# 用量总览（四个窗口）
+curl "$SITE/api/stats/overview" -H "authorization: Bearer $TOKEN"
+
+# 查询一条地址的状态与余额（普通 Key 需登录；红包授权地址匿名可查）
+# 输入只放请求体：地址里的 slug 是凭据，放进 URL 会留在日志与历史记录里
+curl -X POST "$SITE/api/keys/lookup" \
+  -H "authorization: Bearer $TOKEN" -H 'content-type: application/json' \
+  -d '{"input":"/u/alice/9fQ2x7Kd4m"}'</code></pre>
+        </div>
+
+        <h2 id="endpoints">接口一览</h2>
+        <div class="table-scroll">
+          <table class="tbl tbl--stack">
+            <thead><tr><th>方法</th><th>路径</th><th>说明</th></tr></thead>
+            <tbody>
+              <tr><td class="mono" data-label="方法">POST</td><td class="mono" data-label="路径">/api/auth/login</td><td data-label="说明">登录，返回访问令牌（密码登录需人机验证：<span class="mono">captchaId</span> + <span class="mono">captchaAnswer</span>）</td></tr>
+              <tr><td class="mono" data-label="方法">POST</td><td class="mono" data-label="路径">/api/auth/login/email</td><td data-label="说明">邮箱 + 验证码免密码登录</td></tr>
+              <tr><td class="mono" data-label="方法">GET</td><td class="mono" data-label="路径">/api/auth/me</td><td data-label="说明">当前账号（含绑定的邮箱）</td></tr>
+              <tr><td class="mono" data-label="方法">POST</td><td class="mono" data-label="路径">/api/auth/email/code</td><td data-label="说明">发送邮箱验证码（register / reset / login 需人机验证，bind 需登录）</td></tr>
+              <tr><td class="mono" data-label="方法">POST</td><td class="mono" data-label="路径">/api/auth/email/bind</td><td data-label="说明">绑定或换绑邮箱（需邮箱验证码）</td></tr>
+              <tr><td class="mono" data-label="方法">DELETE</td><td class="mono" data-label="路径">/api/auth/email</td><td data-label="说明">解绑邮箱（需当前密码）</td></tr>
+              <tr><td class="mono" data-label="方法">POST</td><td class="mono" data-label="路径">/api/auth/password/reset</td><td data-label="说明">凭邮箱验证码重置密码（吊销该账号全部会话）</td></tr>
+              <tr><td class="mono" data-label="方法">GET</td><td class="mono" data-label="路径">/api/keys</td><td data-label="说明">我的 Key 列表</td></tr>
+              <tr><td class="mono" data-label="方法">POST</td><td class="mono" data-label="路径">/api/keys</td><td data-label="说明">创建 Key（消耗 10 积分）</td></tr>
+              <tr><td class="mono" data-label="方法">GET</td><td class="mono" data-label="路径">/api/keys/:id</td><td data-label="说明">Key 详情</td></tr>
+              <tr><td class="mono" data-label="方法">DELETE</td><td class="mono" data-label="路径">/api/keys/:id</td><td data-label="说明">删除 Key 及其用量记录</td></tr>
+              <tr><td class="mono" data-label="方法">PATCH</td><td class="mono" data-label="路径">/api/keys/:id</td><td data-label="说明">保存限流、总量额度、模型范围（黑名单 / 白名单）与备注</td></tr>
+              <tr><td class="mono" data-label="方法">POST</td><td class="mono" data-label="路径">/api/keys/:id/reset-usage</td><td data-label="说明">凭 slug 把累计用量清零，总量额度重新计算</td></tr>
+              <tr><td class="mono" data-label="方法">POST</td><td class="mono" data-label="路径">/api/keys/:id/refresh</td><td data-label="说明">延长有效期</td></tr>
+              <tr><td class="mono" data-label="方法">POST</td><td class="mono" data-label="路径">/api/keys/:id/sync-models</td><td data-label="说明">从上游拉取可用模型</td></tr>
+              <tr><td class="mono" data-label="方法">POST</td><td class="mono" data-label="路径">/api/keys/:id/pricing</td><td data-label="说明">设置模型价格</td></tr>
+              <tr><td class="mono" data-label="方法">POST</td><td class="mono" data-label="路径">/api/keys/:id/preview</td><td data-label="说明">校验 slug</td></tr>
+              <tr><td class="mono" data-label="方法">POST</td><td class="mono" data-label="路径">/api/keys/:id/reveal</td><td data-label="说明">取回上游地址</td></tr>
+              <tr><td class="mono" data-label="方法">POST</td><td class="mono" data-label="路径">/api/keys/lookup</td><td data-label="说明">查询一条地址的状态与余额（红包授权地址匿名可查；输入走请求体，不进 URL）</td></tr>
+              <tr><td class="mono" data-label="方法">GET</td><td class="mono" data-label="路径">/api/public/keys</td><td data-label="说明">公开 Key 目录（匿名可读；带令牌时额外返回 mine）</td></tr>
+              <tr><td class="mono" data-label="方法">POST</td><td class="mono" data-label="路径">/api/public/keys</td><td data-label="说明">凭 slug 公开自己的 Key（重复提交即更新同一条目）</td></tr>
+              <tr><td class="mono" data-label="方法">PATCH</td><td class="mono" data-label="路径">/api/public/keys/:id</td><td data-label="说明">改「公开剩余额度」开关与备注</td></tr>
+              <tr><td class="mono" data-label="方法">DELETE</td><td class="mono" data-label="路径">/api/public/keys/:id</td><td data-label="说明">取消公开（条目立即从目录消失）</td></tr>
+              <tr><td class="mono" data-label="方法">GET</td><td class="mono" data-label="路径">/api/stats/me · /api/stats/keys/:id · /api/stats/platform</td><td data-label="说明">用量统计（window=24h|3d|7d|all）</td></tr>
+              <tr><td class="mono" data-label="方法">GET</td><td class="mono" data-label="路径">/api/stats/overview</td><td data-label="说明">一次返回账号 / 各 Key / 站点四个窗口的总量</td></tr>
+              <tr><td class="mono" data-label="方法">GET</td><td class="mono" data-label="路径">/api/points</td><td data-label="说明">积分余额、流水、签到状态与价格表</td></tr>
+              <tr><td class="mono" data-label="方法">POST</td><td class="mono" data-label="路径">/api/points/redeem</td><td data-label="说明">用兑换码给自己加积分</td></tr>
+              <tr><td class="mono" data-label="方法">GET</td><td class="mono" data-label="路径">/api/points/redemptions</td><td data-label="说明">我兑换过的记录</td></tr>
+              <tr><td class="mono" data-label="方法">POST</td><td class="mono" data-label="路径">/api/user/checkin</td><td data-label="说明">每日签到（随机 10–30 积分）</td></tr>
+              <tr><td class="mono" data-label="方法">POST</td><td class="mono" data-label="路径">/api/invites</td><td data-label="说明">生成邀请码（普通用户扣 100 积分）</td></tr>
+              <tr><td class="mono" data-label="方法">DELETE</td><td class="mono" data-label="路径">/api/invites/:code</td><td data-label="说明">删除自己的邀请码（立即失效且不可恢复）</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h2 id="errors">错误码</h2>
+        <div class="table-scroll">
+          <table class="tbl tbl--stack">
+            <thead><tr><th>状态码</th><th>含义</th></tr></thead>
+            <tbody>
+              <tr><td class="mono" data-label="状态码">400</td><td data-label="含义">参数不合法（slug / 有效期 / 单价 / 填写格式写错等）</td></tr>
+              <tr><td class="mono" data-label="状态码">401</td><td data-label="含义">没登录，或托管地址的 slug 不对、已过期</td></tr>
+              <tr><td class="mono" data-label="状态码">402</td><td data-label="含义">积分不足（会告诉你还差多少）</td></tr>
+              <tr><td class="mono" data-label="状态码">403</td><td data-label="含义">权限不够、额度用完、模型被模型范围挡住、上游地址被拒绝</td></tr>
+              <tr><td class="mono" data-label="状态码">404</td><td data-label="含义">找不到（含兑换码不存在、邀请码不存在）</td></tr>
+              <tr><td class="mono" data-label="状态码">409</td><td data-label="含义">用户名或 Key 撞名，或兑换码你已经兑换过</td></tr>
+              <tr><td class="mono" data-label="状态码">429</td><td data-label="含义">请求太频繁（会告诉你等多久）；中继失败过多时带 scope: slug</td></tr>
+              <tr><td class="mono" data-label="状态码">502</td><td data-label="含义">上游连不上、超时或密钥记录损坏（<code>stage</code> 指出卡在哪一步）</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </article>
+    </div>
+
+    <div class="docs__pager" id="docs-pager"></div>
+  </div>
+</section>

@@ -1,0 +1,63 @@
+<section class="section auth reset">
+  <div class="wrap auth__grid auth__grid--narrow">
+    <div class="auth__panel">
+      <h2 class="auth__title">找回密码</h2>
+      <p class="auth__sub">用账号已绑定的邮箱接收验证码，验证后即可设置新密码。没有绑定邮箱的账号请联系站点维护者。</p>
+
+      <div class="callout callout--danger reset__off" id="reset-off" hidden>
+        <p class="small mb-0" id="reset-off-text">站点还没有开启邮箱验证，暂时无法自助找回密码，请联系站点维护者。</p>
+      </div>
+
+      <div class="stack reset__loading" id="reset-loading">
+        <div class="skeleton reset__sk reset__sk--sm"></div>
+        <div class="skeleton reset__sk"></div>
+        <div class="skeleton reset__sk"></div>
+      </div>
+
+      <form class="form-grid" id="form-reset" novalidate hidden>
+        <label class="field">
+          <span class="field__label">邮箱</span>
+          <input class="input" id="reset-email" type="email" autocomplete="email" spellcheck="false" placeholder="you@example.com">
+          <span class="field__hint" id="reset-email-hint">先过人机验证，再点「发送验证码」。</span>
+        </label>
+
+        <div class="captcha">
+          <div class="captcha__bar">
+            <span class="captcha__label">人机验证</span>
+            <span class="captcha__q nums" id="reset-captcha-q">点击复选框完成验证</span>
+            <button class="btn btn--sm btn--ghost captcha__refresh" id="reset-captcha-refresh" type="button">我不是机器人</button>
+          </div>
+          <label class="field mt-3" hidden>
+            <span class="field__label">答案</span>
+            <input class="input" id="reset-captcha-a" inputmode="numeric" autocomplete="off" placeholder="自动完成">
+          </label>
+        </div>
+
+        <div class="field">
+          <span class="field__label">邮箱验证码</span>
+          <div class="reset__row">
+            <input class="input" id="reset-code" inputmode="numeric" maxlength="6" autocomplete="one-time-code"
+              spellcheck="false" placeholder="6 位数字">
+            <button class="btn btn--sm btn--ghost" id="reset-send" type="button">发送验证码</button>
+          </div>
+        </div>
+
+        <div class="field-row field-row--2">
+          <label class="field">
+            <span class="field__label">新密码</span>
+            <input class="input" id="reset-password" type="password" autocomplete="new-password" placeholder="至少 8 位">
+          </label>
+          <label class="field">
+            <span class="field__label">确认新密码</span>
+            <input class="input" id="reset-confirm" type="password" autocomplete="new-password" placeholder="再输入一次">
+          </label>
+        </div>
+
+        <p class="msg" id="reset-msg" role="status" aria-live="polite"></p>
+        <button class="btn btn--primary btn--block" id="reset-submit" type="submit">重置密码</button>
+      </form>
+
+      <p class="auth__foot"><a class="link" href="/login">返回登录</a> · <a class="link" href="/register">用邀请码注册</a></p>
+    </div>
+  </div>
+</section>

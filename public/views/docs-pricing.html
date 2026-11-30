@@ -1,0 +1,95 @@
+<section class="section docs-page">
+  <div class="wrap">
+    <div class="docs">
+      <aside class="docs__side">
+        <div class="docs__pages" id="docs-pages" role="navigation" aria-label="文档分页"></div>
+        <div class="docs__toc" id="docs-toc" role="navigation" aria-label="本页目录">
+          <p class="docs__toc-title">本页</p>
+          <div class="docs__toc-list table-scroll" id="docs-toc-list"></div>
+        </div>
+      </aside>
+
+      <article class="doc">
+        <header class="docs__intro">
+          <p class="eyebrow">文档 · 模型与计费</p>
+          <h1>模型范围与价格</h1>
+          <p class="lead">
+            每把 Key 都能单独限定可用模型、单独定价，跟别人的 Key 互不影响。
+            被模型范围拦下的调用不会发往上游，也不产生上游账单。
+          </p>
+        </header>
+
+        <h2 id="models">模型黑白名单</h2>
+        <p>
+          每把 Key 都能单独限定「哪些模型可以用」，跟别人的 Key 互不影响。在 Key 列表点每行的
+          <b>模型范围</b>按钮，按弹窗里的模式勾选即可，默认是黑名单。
+        </p>
+        <div class="table-scroll">
+          <table class="tbl tbl--stack">
+            <thead><tr><th>模式</th><th>勾选的模型</th><th>一个都不勾选</th></tr></thead>
+            <tbody>
+              <tr>
+                <td data-label="模式"><b>黑名单</b>（默认）</td>
+                <td data-label="勾选的模型">这些模型被拒绝，其余都能用</td>
+                <td data-label="一个都不勾选">全部允许</td>
+              </tr>
+              <tr>
+                <td data-label="模式"><b>白名单</b></td>
+                <td data-label="勾选的模型">只有这些模型能用</td>
+                <td data-label="一个都不勾选">全部拒绝（宁可不放行，避免误开）</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <ol class="steps">
+          <li>在 Key 列表点「模型范围」（每把 Key 都有独立入口），填好这把 Key 的 slug（用来确认是你本人）。</li>
+          <li>点「获取上游模型列表」从上游拉取可用模型；上游没有提供列表时，也可以在输入框里手动填模型名再点「添加模型」。</li>
+          <li>勾选要处理的模型，再用上面的切换按钮选择黑名单或白名单。</li>
+          <li>点「保存模型范围」保存，下一次调用立刻按新范围判断。</li>
+        </ol>
+        <p>
+          被拦下的调用不会发往上游：命中黑名单返回 <code>403</code> 与 <code>model_blocked</code>，
+          不在白名单里返回 <code>403</code> 与 <code>model_not_allowed</code>。既不消耗上游额度，也不会产生上游账单。
+        </p>
+        <p>
+          模型列表也会过滤：<code>GET /v1/models</code>（以及 Gemini 的 <code>/v1beta/models</code>）只返回名单允许的模型；
+          黑名单会剔除命中的项，白名单只保留勾选项，白名单为空时列表为空。直接按 ID 获取被禁模型同样返回
+          <code>403</code>，所以客户端不会“看得见却调不了”。
+        </p>
+        <div class="callout">
+          <p>不确定时建议先用黑名单：不勾选即全部允许，确认要停用的模型后再勾选，之后可随时回来调整。</p>
+        </div>
+
+        <h2 id="pricing">计费</h2>
+        <p>每个模型可以单独设置价格，支持<b>按量计费</b>和<b>按次计费</b>，也可以两者同时使用。</p>
+        <ul>
+          <li><b>按量</b>：输入、输出、缓存三类 token 分别定价，单位为「美元 / 100 万 tokens」。<b>这里的输入不含缓存命中</b>，缓存单独按缓存价计。</li>
+          <li><b>按次</b>：每次调用收取固定费用，单位为「美元 / 次」。</li>
+          <li>输入价、输出价、每次价留空按 0 处理；缓存价留空时默认与输入同价（显式填 0 才是缓存免费）。</li>
+          <li>单次费用 = 输入 token（不含缓存）÷ 100 万 × 输入价 + 输出 token ÷ 100 万 × 输出价 + 缓存 token ÷ 100 万 × 缓存价 + 每次固定价。</li>
+          <li>展示口径：所有「输入」数字都<b>包含缓存命中</b>（缓存是输入的一部分，另行单列），例如控制台四张卡与趋势图、Key 卡片、管理后台的平台统计。</li>
+        </ul>
+        <ol class="steps">
+          <li>在 Key 列表点每行的「价格」。</li>
+          <li>填写该 Key 的 slug，点「获取上游模型列表」；也可以手动添加模型。</li>
+          <li>在模型后面的输入框里填输入 / 输出 / 缓存 / 每次价格，点「保存价格」。</li>
+          <li>没有定价的模型会被标记为「金额未知」，花费显示为「—」并提示金额不完整，不会按 0 冒充完整金额。</li>
+        </ol>
+        <div class="callout">
+          <p>
+            用量按「请求实际使用的接口」解析：OpenAI 的 prompt 计数包含缓存、Gemini 的 prompt 计数也包含缓存，
+            平台会先扣除缓存再记输入；Anthropic 的输入本身不含缓存。这样同一响应里即使混入了另一家协议的
+            usage 字段，也不会把缓存重复记一遍。
+          </p>
+          <p class="mt-3">
+            流式请求会自动向上游要求返回 usage（OpenAI 兼容的 <code>stream_options.include_usage</code>），
+            Responses（<code>input_tokens</code> / <code>output_tokens</code>）与 Embeddings 的 usage 也会计入；
+            万一上游完全不给 usage，平台仍会计一次请求与按次价，但 token 记 0、金额标记为不完整。
+          </p>
+        </div>
+      </article>
+    </div>
+
+    <div class="docs__pager" id="docs-pager"></div>
+  </div>
+</section>

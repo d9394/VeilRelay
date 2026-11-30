@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="VeilRelay">
+  <rect width="64" height="64" rx="15" fill="#2340ff"/>
+  <path d="M32 9.4 50.4 16.7v13.5c0 11.8-7.9 20.2-18.4 24.4C21.5 50.4 13.6 42 13.6 30.2V16.7z" fill="#ffffff"/>
+  <path d="M22.8 26.6 32 38.2l9.2-11.6" fill="none" stroke="#2340ff" stroke-width="6.2"
+    stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

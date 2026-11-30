@@ -1,0 +1,178 @@
+/* 接口游乐场视图 —— 只使用 veil.css 的令牌与组件类 */
+
+.pg {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--sp-5);
+  align-items: start;
+}
+
+@media (min-width: 1000px) {
+  .pg { grid-template-columns: minmax(0, 350px) minmax(0, 1fr); }
+}
+
+/* 网格子项必须允许收缩，否则长 URL / 长 curl 会把卡片撑出轨道 */
+.pg > *,
+.pg .stack,
+.pg .stack > *,
+.pg .card { min-width: 0; }
+
+.pg__chat {
+  display: grid;
+  gap: var(--sp-3);
+  min-width: 0;
+}
+
+.pg__usage {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  justify-content: flex-end;
+}
+
+.pg__usage b { font-weight: 500; color: var(--text); }
+
+/* ---------- 模型选择 ---------- */
+.pg__model-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: var(--sp-2);
+  align-items: center;
+}
+
+.pg__model-row .btn { height: 40px; }
+
+/* ---------- 对话区 ---------- */
+.pg__log {
+  display: grid;
+  align-content: start;
+  gap: var(--sp-3);
+  height: clamp(280px, 44vh, 460px);
+  overflow-y: auto;
+  padding: var(--sp-3);
+  border: 1px solid var(--line);
+  border-radius: var(--r-md);
+  background: var(--bg-2);
+}
+
+.pg__hint {
+  margin: 0;
+  padding: var(--sp-6) var(--sp-3);
+  text-align: center;
+  font-size: 12.5px;
+  color: var(--muted);
+}
+
+/* 只有提示语时让它在对话区里居中 */
+.pg__log:has(.pg__hint) { align-content: center; }
+
+.pg__bubble {
+  max-width: min(100%, 54ch);
+  padding: 10px 14px;
+  border: 1px solid var(--line);
+  border-radius: var(--r-lg);
+  background: var(--surface);
+  font-size: 14px;
+  line-height: 1.62;
+  overflow-wrap: anywhere;
+}
+
+.pg__bubble--user {
+  margin-left: auto;
+  border-color: transparent;
+  background: var(--accent-soft);
+  border-bottom-right-radius: var(--r-sm);
+}
+
+.pg__bubble--ai {
+  margin-right: auto;
+  background: var(--surface-2);
+  border-bottom-left-radius: var(--r-sm);
+}
+
+.pg__bubble--err {
+  margin-right: auto;
+  border-color: var(--danger);
+  background: var(--danger-soft);
+  color: var(--danger);
+}
+
+.pg__text {
+  margin: 0;
+  white-space: pre-wrap;
+}
+
+.pg__raw {
+  margin: 8px 0 0;
+  padding: 10px 12px;
+  border: 1px solid var(--line);
+  border-radius: var(--r-sm);
+  background: var(--bg-2);
+  color: var(--text-2);
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  line-height: 1.6;
+  white-space: pre-wrap;
+  word-break: break-word;
+  max-height: 180px;
+  overflow: auto;
+}
+
+/* 等待首字时的三点动画 */
+.pg__dots {
+  display: inline-flex;
+  gap: 4px;
+  align-items: center;
+  height: 1.4em;
+}
+
+.pg__dots i {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--muted);
+  animation: pg-dot 1.1s var(--ease) infinite;
+}
+
+.pg__dots i:nth-child(2) { animation-delay: .14s; }
+.pg__dots i:nth-child(3) { animation-delay: .28s; }
+
+@keyframes pg-dot {
+  0%, 60%, 100% { opacity: .25; }
+  30% { opacity: 1; }
+}
+
+/* ---------- 输入区 ---------- */
+.pg__composer {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: var(--sp-2);
+  align-items: end;
+}
+
+.pg__composer .textarea {
+  min-height: 56px;
+  max-height: 180px;
+  font-family: var(--font-sans);
+  font-size: 14px;
+}
+
+.pg__composer .btn { height: 40px; }
+
+/* ---------- curl ---------- */
+.pg__curl {
+  max-height: 240px;
+  margin: 0;
+}
+
+@media (max-width: 700px) {
+  .pg__chat .card__head { flex-direction: column; align-items: flex-start; }
+  .pg__usage { justify-content: flex-start; }
+}
+
+@media (max-width: 560px) {
+  .pg__log { height: 320px; }
+  .pg__bubble { max-width: 100%; }
+  .pg__composer { grid-template-columns: minmax(0, 1fr); }
+  .pg__composer .btn { width: 100%; }
+}

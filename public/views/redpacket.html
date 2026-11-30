@@ -1,0 +1,67 @@
+<section class="section rp-claim">
+  <div class="wrap rp-claim__wrap">
+    <article class="rp-claim__card" id="rpc-card" aria-live="polite">
+      <div id="rpc-loading">
+        <div class="skeleton" style="height:20px;width:52%"></div>
+        <div class="skeleton" style="height:12px;width:74%;margin-top:12px"></div>
+        <div class="skeleton" style="height:44px;margin-top:18px"></div>
+      </div>
+
+      <div id="rpc-body" hidden>
+        <p class="eyebrow">红包</p>
+        <h1 class="rp-claim__title" id="rpc-title">红包</h1>
+        <p class="small dim" id="rpc-sub"></p>
+
+        <div class="rp-claim__meta">
+          <span class="badge" id="rpc-badge">—</span>
+          <span class="tiny dim" id="rpc-owner"></span>
+          <span class="tiny dim" id="rpc-remain"></span>
+        </div>
+
+        <p class="rp-claim__notice" id="rpc-notice"></p>
+
+        <div class="rp-claim__amount" id="rpc-amount" hidden>
+          <span class="rp-claim__amount-k" id="rpc-amount-k">已获得额度</span>
+          <strong id="rpc-amount-v">—</strong>
+          <span class="rp-claim__amount-sub" id="rpc-amount-sub"></span>
+        </div>
+
+        <div id="rpc-claim-block">
+          <div class="captcha">
+            <div class="captcha__bar">
+              <span class="captcha__label">人机验证</span>
+              <span class="captcha__q nums" id="rpc-cap">点击下方按钮完成验证</span>
+              <button class="btn btn--sm btn--ghost captcha__refresh" id="rpc-cap-btn" type="button">我不是机器人</button>
+            </div>
+          </div>
+          <div class="rp-claim__actions">
+            <button class="btn btn--primary" id="rpc-claim" type="button">领取</button>
+            <a class="btn btn--sm btn--ghost" href="/">返回首页</a>
+          </div>
+        </div>
+
+        <div class="rp-claim__result" id="rpc-result" hidden>
+          <p class="field__label">临时接入地址</p>
+          <div class="code">
+            <span class="mono break" id="rpc-url"></span>
+            <button class="btn btn--sm btn--ghost code__copy" id="rpc-copy" type="button">复制</button>
+          </div>
+          <p class="rp-claim__hint" id="rpc-expire"></p>
+          <div id="rpc-usage"></div>
+          <div class="rp-claim__actions">
+            <a class="btn btn--sm btn--ghost" id="rpc-query" href="/query">查询这条地址的余额</a>
+            <a class="btn btn--sm btn--ghost" href="/">返回首页</a>
+          </div>
+        </div>
+
+        <p class="rp-claim__hint" id="rpc-note"></p>
+      </div>
+
+      <div id="rpc-error" hidden>
+        <p class="strong" id="rpc-error-title">无法打开红包</p>
+        <p class="small dim" id="rpc-error-text"></p>
+        <a class="btn btn--sm btn--ghost" href="/">返回首页</a>
+      </div>
+    </article>
+  </div>
+</section>

@@ -1,0 +1,153 @@
+/* 密钥页（列表 + 卡片 + 配额） */
+.keys { padding-block: clamp(28px, 4vw, 48px) 0; }
+
+.keys__summary {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: var(--sp-4);
+  margin-bottom: var(--sp-5);
+  padding-bottom: var(--sp-5);
+  border-bottom: 1px solid var(--line);
+}
+.keys__stat { display: grid; gap: 2px; }
+.keys__stat-label {
+  font-size: 11px;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.keys__stat-value { font-size: 24px; font-weight: 300; letter-spacing: -.03em; }
+
+.keys__list-inner { display: grid; gap: 14px; }
+@media (min-width: 1100px) {
+  .keys__list-inner { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+.key-card {
+  display: grid;
+  gap: 14px;
+  padding: 18px 18px 14px;
+  border: 1px solid var(--line);
+  border-radius: var(--r-lg);
+  background: var(--surface);
+  transition: border-color var(--dur) var(--ease);
+}
+.key-card:hover { border-color: var(--line-2); }
+.key-card.is-skeleton { gap: 0; }
+
+.key-card__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.key-card__id { font-size: 12px; color: var(--muted); letter-spacing: .02em; }
+.key-card__rpm { white-space: nowrap; }
+.key-card__note { margin: 0; }
+
+.key-card__stats {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+  padding: 12px 0;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+}
+.key-stat { display: grid; gap: 2px; min-width: 0; }
+.key-stat__label {
+  font-size: 10.5px;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.key-stat__value { font-size: 13.5px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+.key-card__quota { display: grid; gap: 10px; }
+.quota { display: grid; gap: 6px; }
+.quota__head { display: flex; justify-content: space-between; gap: 8px; font-size: 11.5px; color: var(--muted); }
+
+.key-card__actions { display: flex; flex-wrap: wrap; gap: 6px; }
+.key-card__actions .btn { gap: 5px; }
+
+@media (max-width: 520px) {
+  .key-card__stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+/* ---- 弹窗内部：模型网格 / 价格表 / 创建结果 ---- */
+
+.model-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 6px;
+  margin-top: 10px;
+  max-height: 260px;
+  overflow: auto;
+  padding: 2px;
+}
+.model-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 10px;
+  border: 1px solid var(--line);
+  border-radius: var(--r-sm);
+  font-size: 12.5px;
+  cursor: pointer;
+  transition: background-color var(--dur) var(--ease), border-color var(--dur) var(--ease);
+}
+.model-item:hover { background: var(--surface-2); border-color: var(--line-2); }
+.model-item input { accent-color: var(--accent); flex: none; }
+.model-item span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+.price-head,
+.price-row {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr 1fr auto;
+  gap: 8px;
+  align-items: center;
+}
+.price-head {
+  font-size: 11px;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  color: var(--muted);
+  padding: 0 2px 6px;
+}
+.price-row { margin-bottom: 8px; }
+.price-row .input { min-height: 34px; padding: 6px 10px; font-size: 12.5px; }
+
+@media (max-width: 640px) {
+  .price-head { display: none; }
+  .price-row { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .price-row [data-f="model"] { grid-column: 1 / -1; }
+  .price-row [data-rm] { grid-column: 1 / -1; }
+}
+
+.created { display: grid; gap: 8px; }
+.created__title { font-size: 20px; font-weight: 400; letter-spacing: -.02em; margin: 0; }
+.created .code { margin-top: 2px; }
+.code__copy { flex: none; }
+
+.kc-advanced {
+  border: 1px solid var(--line);
+  border-radius: var(--r-md);
+  padding: 12px 14px;
+}
+.kc-advanced summary {
+  cursor: pointer;
+  font-size: 13px;
+  color: var(--text-2);
+  list-style: none;
+}
+.kc-advanced summary::-webkit-details-marker { display: none; }
+.kc-advanced summary::before {
+  content: "+";
+  display: inline-block;
+  width: 14px;
+  color: var(--accent);
+  font-family: var(--font-mono);
+}
+.kc-advanced[open] summary::before { content: "−"; }
+.kc-advanced[open] summary { margin-bottom: 4px; }
+/* 定期重置额度：未选中的那个输入框置灰禁用（始终可见，不会有「只有下拉框」的观感） */
+.kc-advanced .field.is-off { opacity: .5; }

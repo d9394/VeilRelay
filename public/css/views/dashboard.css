@@ -1,0 +1,334 @@
+/* 控制台视图 —— 只使用 veil.css 的令牌与组件类 */
+
+.dash__bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--sp-3);
+  margin-bottom: var(--sp-4);
+}
+
+.dash__h2 {
+  font-size: var(--fs-lg);
+  font-weight: 300;
+  letter-spacing: -.02em;
+}
+
+/* ---------- 四张数字卡 ---------- */
+.dash__kpis {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 170px), 1fr));
+  gap: 1px;
+  border: 1px solid var(--line);
+  border-radius: var(--r-lg);
+  background: var(--line);
+  overflow: hidden;
+}
+
+.dash__kpi {
+  display: grid;
+  gap: 4px;
+  align-content: start;
+  padding: clamp(14px, 2vw, 20px);
+  background: var(--surface);
+  min-width: 0;
+}
+
+.dash__kpi-label {
+  font-size: 11.5px;
+  font-weight: 500;
+  letter-spacing: .04em;
+  color: var(--muted);
+}
+
+.dash__kpi-value {
+  font-size: clamp(26px, 3.2vw, 34px);
+  font-weight: 300;
+  line-height: 1.1;
+  letter-spacing: -.03em;
+  color: var(--text);
+  overflow-wrap: anywhere;
+}
+
+.dash__kpi-foot {
+  font-size: 11.5px;
+  color: var(--muted);
+  overflow-wrap: anywhere;
+}
+
+.dash__kpi--accent .dash__kpi-value { color: var(--accent); }
+
+/* ---------- 趋势 ---------- */
+.dash__chart-card { margin-top: var(--sp-5); }
+
+.dash__legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-3);
+  font-size: 11.5px;
+  color: var(--muted);
+}
+
+.dash__legend-item { display: inline-flex; align-items: center; gap: 6px; }
+
+.dash__swatch {
+  display: inline-block;
+  width: 16px;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--accent);
+}
+
+.dash__swatch--out {
+  background: var(--text-2);
+  opacity: .85;
+}
+
+.dash__chart {
+  border: 1px solid var(--line);
+  border-radius: var(--r-md);
+  background: var(--bg-2);
+  padding: var(--sp-2) var(--sp-3);
+  overflow: hidden;
+}
+
+.dash__svg {
+  display: block;
+  width: 100%;
+  height: 180px;
+}
+
+.dash__grid {
+  stroke: var(--line);
+  stroke-width: 1;
+  vector-effect: non-scaling-stroke;
+}
+
+.dash__area {
+  fill: color-mix(in srgb, var(--accent) 14%, transparent);
+  stroke: none;
+}
+
+.dash__line {
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 1.6;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+
+.dash__line--out {
+  stroke: var(--text-2);
+  opacity: .9;
+  stroke-dasharray: 4 3;
+}
+
+.dash__axis {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--sp-2);
+  margin-top: var(--sp-2);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--muted);
+}
+
+.dash__axis:empty { display: none; }
+
+/* ---------- 中部两栏 ---------- */
+.dash__mid { margin-top: var(--sp-5); align-items: start; }
+
+.dash__points {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--sp-4);
+  align-items: center;
+}
+
+@media (min-width: 560px) {
+  .dash__points { grid-template-columns: minmax(0, 120px) minmax(0, 1fr); }
+}
+
+.dash__points-num {
+  display: grid;
+  align-content: center;
+  gap: 2px;
+  padding: var(--sp-3) 0;
+}
+
+.dash__points-num b {
+  font-size: clamp(30px, 4vw, 40px);
+  font-weight: 300;
+  line-height: 1;
+  letter-spacing: -.04em;
+}
+
+.dash__points-num span {
+  font-size: 11.5px;
+  color: var(--muted);
+}
+
+.dash__points-act { min-width: 0; }
+
+.dash__redeem {
+  display: grid;
+  gap: var(--sp-2);
+}
+
+.dash__redeem-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: var(--sp-2);
+}
+
+.dash__log {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0;
+}
+
+.dash__log-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto auto;
+  align-items: baseline;
+  gap: var(--sp-3);
+  padding: 8px 0;
+  border-bottom: 1px solid var(--line);
+  font-size: 12.5px;
+}
+
+.dash__log-row:last-child { border-bottom: 0; }
+
+.dash__log-what {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--text-2);
+}
+
+.dash__log-delta { font-weight: 500; }
+.dash__log-delta--up { color: var(--ok); }
+.dash__log-delta--down { color: var(--muted); }
+
+.dash__meta {
+  margin: 0;
+  display: grid;
+  gap: 0;
+}
+
+.dash__meta-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--sp-3);
+  padding: 9px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.dash__meta-row:last-child { border-bottom: 0; }
+
+.dash__meta-row dt {
+  font-size: 11.5px;
+  color: var(--muted);
+  flex: none;
+}
+
+.dash__meta-row dd {
+  margin: 0;
+  min-width: 0;
+  text-align: right;
+  overflow-wrap: anywhere;
+}
+
+/* ---------- Key 概览 ---------- */
+.dash__keys {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 210px), 1fr));
+  gap: var(--sp-3);
+}
+
+.dash__key {
+  display: grid;
+  gap: 6px;
+  padding: 14px 16px;
+  border: 1px solid var(--line);
+  border-radius: var(--r-md);
+  background: var(--surface);
+  min-width: 0;
+  transition: border-color var(--dur) var(--ease), background-color var(--dur) var(--ease);
+}
+
+.dash__key:hover { border-color: var(--line-2); background: var(--surface-2); }
+
+.dash__key-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--sp-2);
+  min-width: 0;
+}
+
+.dash__key-head .strong {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.dash__key-tokens {
+  font-size: 22px;
+  font-weight: 300;
+  letter-spacing: -.02em;
+  line-height: 1.2;
+}
+
+.dash__key-tokens em {
+  font-style: normal;
+  font-size: 11.5px;
+  font-weight: 400;
+  color: var(--muted);
+  letter-spacing: 0;
+}
+
+/* ---------- 令牌 / 邀请码 ---------- */
+.dash__ttl {
+  width: auto;
+  max-width: 140px;
+  min-height: 32px;
+  padding: 4px 30px 4px 10px;
+  font-size: 12.5px;
+}
+
+.dash__scopes {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 190px), 1fr));
+  gap: var(--sp-2);
+  margin-top: var(--sp-1);
+}
+
+.dash__scopes .checkbox { align-items: flex-start; line-height: 1.5; }
+
+/* 邮箱绑定：输入 + 「发送验证码」并排 */
+.dash__mail-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: var(--sp-2);
+  align-items: center;
+  margin-top: var(--sp-1);
+}
+
+.dash__mail-row .btn { flex: none; }
+
+@media (max-width: 560px) {
+  .dash__svg { height: 150px; }
+  .dash__kpi { padding: 14px; }
+  .dash__log-row { grid-template-columns: minmax(0, 1fr) auto; }
+  .dash__log-row .tiny { display: none; }
+  .dash__bar { align-items: flex-start; }
+  .dash__mail-row { grid-template-columns: minmax(0, 1fr); }
+}

@@ -1,0 +1,75 @@
+/* 红包状态（单红包用量页）：总体进度 + 每一份的使用情况 */
+.rps { padding-block: clamp(28px, 4vw, 48px) 0; }
+
+.rps__summary { display: grid; gap: 10px; margin-bottom: var(--sp-4); }
+.rps__bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--sp-3);
+}
+
+.rps__meta {
+  display: grid;
+  gap: 10px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  padding: 14px 16px;
+  margin-bottom: var(--sp-4);
+  border: 1px solid var(--line);
+  border-radius: var(--r-lg);
+  background: var(--surface);
+}
+@media (min-width: 760px) {
+  .rps__meta { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+
+.rps-stat { display: grid; gap: 2px; min-width: 0; }
+.rps-stat__k { font-size: 11.5px; color: var(--muted); }
+.rps-stat__v {
+  font-size: 13.5px;
+  color: var(--text);
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+
+.rps__list { display: grid; gap: 12px; padding-bottom: var(--sp-6); }
+.rps__list > .empty { grid-column: 1 / -1; }
+
+.rps-card {
+  display: grid;
+  gap: 10px;
+  padding: 14px 16px;
+  border: 1px solid var(--line);
+  border-radius: var(--r-lg);
+  background: var(--surface);
+  min-width: 0;
+}
+.rps-card:hover { border-color: var(--line-2); }
+
+.rps-card__top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+.rps-card__idx { font-size: 13px; color: var(--text-2); }
+
+.rps-card__usage { display: grid; gap: 6px; min-width: 0; }
+.rps-card__line {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 13px;
+  color: var(--text);
+}
+.rps-card__extra,
+.rps-card__addr {
+  margin: 0;
+  font-size: 11.5px;
+  color: var(--muted);
+  overflow-wrap: anywhere;
+}

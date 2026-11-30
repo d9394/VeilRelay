@@ -1,0 +1,121 @@
+<section class="section reg">
+  <div class="wrap reg__grid">
+    <div class="reg__pitch">
+      <p class="eyebrow">create account</p>
+      <h1 class="reg__h1" id="reg-pitch-title">用邀请码<br>走进帷幕</h1>
+      <p class="lead" id="reg-pitch-desc">使用一枚邀请码创建账号。邀请码可向站点管理员索取，也可请已有账号的用户用积分生成。</p>
+
+      <ol class="reg__steps" id="reg-steps-invite">
+        <li><b>拿到邀请码</b><span>24 位字符，只能用一次。</span></li>
+        <li><b>填写账号信息</b><span>用户名 3–64 位字母、数字、- 或 _。</span></li>
+        <li><b>点一次人机验证</b><span>点复选框，浏览器自动解出工作量证明，再给邮箱发验证码。</span></li>
+        <li><b>验证邮箱</b><span>邮箱是找回密码的凭据，之后可在控制台换绑。</span></li>
+        <li><b>获得初始积分</b><span>注册即赠；创建一把 Key 只花 10 积分。</span></li>
+      </ol>
+
+      <ol class="reg__steps" id="reg-steps-init" hidden>
+        <li><b>取一个用户名</b><span>3–64 位字母、数字、- 或 _，之后仍可修改。</span></li>
+        <li><b>设置密码</b><span>至少 8 位；创建后可自行绑定邮箱，用于找回密码。</span></li>
+        <li><b>即刻可用</b><span>创建后即可邀请其他人加入，并管理自己的 Key 与额度。</span></li>
+      </ol>
+    </div>
+
+    <div class="reg__panel">
+      <div class="reg__loading stack" id="reg-loading">
+        <div class="skeleton reg__sk reg__sk--sm"></div>
+        <div class="skeleton reg__sk"></div>
+        <div class="skeleton reg__sk"></div>
+        <div class="skeleton reg__sk"></div>
+      </div>
+
+      <form class="form-grid" id="form-init" hidden novalidate>
+        <div class="reg__head">
+          <h2 class="reg__title">初始化站点管理员</h2>
+          <p class="reg__sub">站点尚无账号。此次创建的账号拥有站点管理员权限，之后的新用户凭邀请码注册。</p>
+        </div>
+
+        <div class="callout">
+          <p class="small mb-0">该账号为站点首位管理员，用户名可自选；密码至少 8 位，请记录并妥善保管。</p>
+        </div>
+
+        <label class="field">
+          <span class="field__label">用户名</span>
+          <input class="input" id="init-username" value="admin" autocomplete="username" spellcheck="false" placeholder="例如 admin">
+        </label>
+        <label class="field">
+          <span class="field__label">密码</span>
+          <input class="input" id="init-password" type="password" autocomplete="new-password" placeholder="至少 8 位">
+        </label>
+        <label class="field">
+          <span class="field__label">确认密码</span>
+          <input class="input" id="init-confirm" type="password" autocomplete="new-password" placeholder="再输入一次">
+        </label>
+
+        <p class="msg" id="init-msg" role="status" aria-live="polite"></p>
+        <button class="btn btn--primary btn--block" id="init-submit" type="submit">创建并登录</button>
+      </form>
+
+      <form class="form-grid" id="form-register" hidden novalidate>
+        <div class="reg__head">
+          <h2 class="reg__title">注册账号</h2>
+          <p class="reg__sub">需要一枚可用的邀请码；开启邮箱验证时还要验证邮箱。注册后自动登录。</p>
+        </div>
+
+        <label class="field">
+          <span class="field__label">邀请码</span>
+          <input class="input" id="invite-code" autocomplete="off" spellcheck="false" placeholder="24 位十六进制">
+          <span class="field__hint" id="invite-hint">收到的若是邀请链接，带上 <code>?aff=</code> 打开会自动填入。</span>
+        </label>
+        <label class="field">
+          <span class="field__label">用户名</span>
+          <input class="input" id="reg-username" autocomplete="username" spellcheck="false" placeholder="字母、数字、- 或 _，3–64 位">
+        </label>
+
+        <div class="field-row field-row--2">
+          <label class="field">
+            <span class="field__label">密码</span>
+            <input class="input" id="reg-password" type="password" autocomplete="new-password" placeholder="至少 8 位">
+          </label>
+          <label class="field">
+            <span class="field__label">确认密码</span>
+            <input class="input" id="reg-confirm" type="password" autocomplete="new-password" placeholder="再输入一次">
+          </label>
+        </div>
+
+        <div class="captcha">
+          <div class="captcha__bar">
+            <span class="captcha__label">人机验证</span>
+            <span class="captcha__q nums" id="captcha-q">点击复选框完成验证</span>
+            <button class="btn btn--sm btn--ghost captcha__refresh" id="captcha-refresh" type="button">我不是机器人</button>
+          </div>
+          <label class="field mt-3" hidden>
+            <span class="field__label">答案</span>
+            <input class="input" id="captcha-a" inputmode="numeric" autocomplete="off" placeholder="自动完成">
+          </label>
+        </div>
+
+        <div class="mailbox" id="reg-mail-block" hidden>
+          <label class="field">
+            <span class="field__label">邮箱</span>
+            <input class="input" id="reg-email" type="email" autocomplete="email" spellcheck="false" placeholder="you@example.com">
+            <span class="field__hint">用于接收验证码与找回密码；注册后可以在控制台换绑。</span>
+          </label>
+          <div class="field">
+            <span class="field__label">邮箱验证码</span>
+            <div class="mailbox__row">
+              <input class="input" id="reg-email-code" inputmode="numeric" maxlength="6" autocomplete="one-time-code"
+                spellcheck="false" placeholder="6 位数字">
+              <button class="btn btn--sm btn--ghost" id="reg-email-send" type="button">发送验证码</button>
+            </div>
+            <span class="field__hint" id="reg-email-hint">先做完上面的人机验证，再点「发送验证码」。</span>
+          </div>
+        </div>
+
+        <p class="msg" id="reg-msg" role="status" aria-live="polite"></p>
+        <button class="btn btn--primary btn--block" id="reg-submit" type="submit">注册</button>
+      </form>
+
+      <p class="reg__foot" id="reg-foot">已有账号？<a class="link" href="/login">直接登录</a></p>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,536 @@
+/* 文档页（SPA 视图）：左侧粘性目录 + 长文正文，只用设计系统令牌 */
+.docs-page { padding-block: clamp(20px, 3vw, 36px) clamp(48px, 7vw, 76px); }
+
+.docs {
+  display: block;
+  min-width: 0;
+}
+
+@media (min-width: 980px) {
+  .docs {
+    display: grid;
+    grid-template-columns: 212px minmax(0, 1fr);
+    gap: clamp(28px, 4.5vw, 60px);
+    align-items: start;
+  }
+}
+
+/* ---------- 左栏：分页导航 + 本页目录 ---------- */
+.docs__side { min-width: 0; }
+
+/* 分页导航：一项一块。上层「文档」小标题，下面每页一个带边框的块
+   （移动端两列卡片，桌面端见下方媒体查询里的纵排 + 序号 + 分隔线）。
+   不要再改回抽屉/横向胶囊：收起时「文档 + 当前页」会连成一句，
+   展开后又是一排没有间隔的文字，观感就是一坨。 */
+.docs__pages { margin-bottom: var(--sp-4); }
+
+.docs__nav-title {
+  margin: 0 0 8px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.docs__pages-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6px;
+}
+
+.docs__pages-list a {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  padding: 9px 11px;
+  border: 1px solid var(--line);
+  border-radius: var(--r-sm);
+  background: var(--surface);
+  color: var(--text-2);
+  font-size: 13px;
+  line-height: 1.35;
+  transition: color var(--dur) var(--ease), background-color var(--dur) var(--ease),
+              border-color var(--dur) var(--ease);
+}
+.docs__pages-list a:hover { color: var(--text); border-color: var(--line-2); }
+.docs__pages-list a.is-active {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+  color: var(--text);
+  font-weight: 500;
+}
+
+/* 卡片太窄，序号只在桌面端出现，留给页名 */
+.docs__pages-n { display: none; }
+.docs__pages-k { min-width: 0; overflow-wrap: anywhere; }
+
+/* 平板宽度：三列排完六页；整块限宽，窄桌面下卡片不会被拉成一整条 */
+@media (min-width: 640px) {
+  .docs__pages { max-width: 640px; }
+  .docs__pages-list { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+
+/* ---------- 目录：移动端为换行的胶囊条 ---------- */
+.docs__toc {
+  position: sticky;
+  top: var(--nav-h);
+  z-index: 30;
+  margin-inline: calc(var(--gutter) * -1);
+  padding: 8px var(--gutter) 6px;
+  background: var(--bg);
+  border-bottom: 1px solid var(--line);
+}
+
+.docs__toc-title { display: none; }
+
+.docs__toc-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  padding: 0;
+  margin: 0;
+}
+
+.docs__toc-list a {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  height: 26px;
+  padding: 0 9px;
+  border-radius: var(--r-sm);
+  background: var(--surface-2);
+  color: var(--muted);
+  font-size: 12.5px;
+  line-height: 1;
+  white-space: nowrap;
+  transition: color var(--dur) var(--ease), background-color var(--dur) var(--ease);
+}
+.docs__toc-list a:hover { color: var(--text); background: var(--surface-2); }
+.docs__toc-list a.is-active { color: var(--text); background: var(--accent-soft); }
+/* 移动端目录只列一级章节，子章节不进胶囊条，避免把小屏挤爆 */
+.docs__toc-list a.docs__toc-sub { display: none; }
+
+/* 竖屏下目录不再吸顶：胶囊条会折成两三行，吸顶会吃掉本来就窄的阅读区 */
+@media (max-width: 979px) {
+  .docs__toc { position: static; }
+}
+
+@media (min-width: 980px) {
+  .docs__pages { margin-bottom: var(--sp-5); }
+
+  /* 桌面端常驻纵排：序号 + 页名，行间一条分隔线；当前页带左侧强调条 */
+  .docs__pages-list {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+    border-top: 1px solid var(--line);
+  }
+
+  .docs__pages-list a {
+    gap: 10px;
+    padding: 9px 10px 9px 6px;
+    border: 0;
+    border-bottom: 1px solid var(--line);
+    /* 左侧留一条透明边：当前页把它点亮成强调色，各行文字位置也不会跳 */
+    border-left: 2px solid transparent;
+    border-radius: 0;
+    background: transparent;
+    font-size: 13.5px;
+  }
+
+  .docs__pages-n {
+    display: block;
+    flex: none;
+    font-family: var(--font-mono);
+    font-size: 11px;
+    letter-spacing: .08em;
+    color: var(--muted);
+  }
+
+  .docs__pages-list a:hover { color: var(--text); background: var(--surface-2); }
+  .docs__pages-list a.is-active {
+    /* 先复位移动端那条整圈强调色（否则下边框也会变蓝），只点亮左侧 */
+    border-color: var(--line);
+    border-left-color: var(--accent);
+    background: var(--surface-2);
+    color: var(--text);
+  }
+  .docs__pages-list a.is-active .docs__pages-n { color: var(--accent); }
+
+  .docs__side {
+    position: sticky;
+    top: var(--nav-h);
+    align-self: start;
+    max-height: calc(100dvh - var(--nav-h) - 56px);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+
+  .docs__toc {
+    position: static;
+    z-index: auto;
+    margin-inline: 0;
+    padding: 0;
+    background: transparent;
+    border-bottom: 0;
+    max-height: none;
+    overflow: visible;
+  }
+
+  .docs__toc-title {
+    display: block;
+    margin: 0 0 10px;
+    /* 上面那条分隔线由分页导航最后一行提供，这里不再画第二条，避免两道横线并排 */
+    font-family: var(--font-mono);
+    font-size: 12px;
+    letter-spacing: .14em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+
+  .docs__toc-list {
+    display: grid;
+    gap: 1px;
+    overflow: visible;
+    padding: 0;
+  }
+
+  .docs__toc-list a {
+    height: auto;
+    padding: 7px 10px 7px 12px;
+    border-left: 1px solid var(--line);
+    border-radius: 0;
+    background: transparent;
+    font-size: 13px;
+    line-height: 1.45;
+    color: var(--muted);
+    white-space: normal;
+  }
+  /* 桌面端把 h3 子章节也列出来，缩进区分层级 */
+  .docs__toc-list a.docs__toc-sub {
+    display: block;
+    padding-left: 24px;
+    font-size: 12.5px;
+  }
+  .docs__toc-list a:hover {
+    background: transparent;
+    color: var(--text);
+    border-left-color: var(--line-2);
+  }
+  .docs__toc-list a.is-active {
+    background: transparent;
+    color: var(--accent);
+    border-left-color: var(--accent);
+  }
+}
+
+/* ---------- 正文 ---------- */
+.doc {
+  min-width: 0;
+  color: var(--text-2);
+  font-size: 15px;
+  line-height: 1.7;
+}
+
+.doc > p,
+.doc > ul,
+.doc > ol,
+.doc > h3 + p { max-width: 72ch; }
+
+.doc p,
+.doc li { color: var(--text-2); line-height: 1.7; }
+
+.doc p { margin: 0 0 var(--sp-4); }
+
+.doc ul,
+.doc ol {
+  margin: 0 0 var(--sp-4);
+  padding-left: 1.3em;
+}
+.doc li { margin-bottom: 6px; }
+.doc li:last-child { margin-bottom: 0; }
+.doc li::marker { color: var(--muted); }
+
+.doc b,
+.doc strong { font-weight: 500; color: var(--text); }
+
+.doc code {
+  padding: 1px 5px;
+  border-radius: 5px;
+  background: var(--surface-2);
+  color: var(--accent);
+  font-size: .9em;
+  overflow-wrap: anywhere;
+}
+.doc pre code {
+  padding: 0;
+  background: none;
+  color: inherit;
+  font-size: inherit;
+  overflow-wrap: normal;
+}
+
+.doc h2 {
+  margin: clamp(44px, 5.6vw, 64px) 0 var(--sp-4);
+  padding-top: clamp(18px, 2.6vw, 26px);
+  border-top: 1px solid var(--line);
+  font-size: clamp(21px, 2.3vw, 27px);
+  font-weight: 300;
+  line-height: 1.25;
+  letter-spacing: -.025em;
+  color: var(--text);
+}
+
+.doc h3 {
+  margin: var(--sp-6) 0 var(--sp-3);
+  font-size: 17.5px;
+  font-weight: 400;
+  line-height: 1.4;
+  letter-spacing: -.015em;
+  color: var(--text);
+}
+
+.doc h2[id],
+.doc h3[id] { scroll-margin-top: calc(var(--nav-h) + 56px); }
+@media (min-width: 980px) {
+  .doc h2[id],
+  .doc h3[id] { scroll-margin-top: calc(var(--nav-h) + 24px); }
+}
+
+/* ---------- 页首 ---------- */
+.docs__intro { padding-bottom: var(--sp-2); }
+
+.doc .eyebrow { font-size: 12px; }
+
+.docs__intro h1 {
+  margin: 0 0 var(--sp-4);
+  font-size: clamp(30px, 4.4vw, 44px);
+  font-weight: 300;
+  line-height: 1.12;
+  letter-spacing: -.04em;
+}
+
+.docs__intro .lead {
+  max-width: 66ch;
+  margin: 0 0 var(--sp-5);
+  font-size: clamp(15px, 1.35vw, 17px);
+  line-height: 1.75;
+  color: var(--muted);
+}
+
+.docs__pills { margin-bottom: var(--sp-2); }
+
+.doc .badge { font-size: 12px; }
+
+.docs__address {
+  margin: 0 0 var(--sp-4);
+  padding: 10px 14px;
+  border: 1px solid var(--line);
+  border-radius: var(--r-md);
+  background: var(--bg-2);
+  font-size: 13px;
+  color: var(--text-2);
+  overflow-x: auto;
+}
+
+/* ---------- 步骤列表 ---------- */
+.doc .steps {
+  list-style: none;
+  counter-reset: docstep;
+  padding-left: 0;
+  margin: var(--sp-4) 0 var(--sp-5);
+}
+.doc .steps > li {
+  counter-increment: docstep;
+  position: relative;
+  padding-left: 30px;
+  margin-bottom: 10px;
+}
+.doc .steps > li:last-child { margin-bottom: 0; }
+.doc .steps > li::before {
+  content: counter(docstep);
+  position: absolute;
+  left: 0;
+  top: 2px;
+  width: 20px;
+  height: 20px;
+  border: 1px solid var(--line-2);
+  border-radius: 50%;
+  color: var(--muted);
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  line-height: 18px;
+  text-align: center;
+}
+
+/* ---------- 代码块 ---------- */
+.docs__code {
+  margin: var(--sp-4) 0 var(--sp-5);
+  border: 1px solid var(--line);
+  border-radius: var(--r-md);
+  background: var(--bg-2);
+  overflow: hidden;
+}
+
+.docs__code-top {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  padding: 5px 8px;
+  border-bottom: 1px solid var(--line);
+}
+
+.docs__code pre.pre {
+  margin: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  max-width: 100%;
+}
+
+/* 竖屏：代码块改为折行，别让用户在一行里左右拖（curl 示例一行就有 90+ 字符）。
+   复制出来的仍是原始文本，视觉折行不会插进换行符。 */
+@media (max-width: 719px) {
+  .doc .docs__code pre.pre {
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    overflow-x: hidden;
+  }
+}
+
+/* ---------- 表格 ---------- */
+.doc .table-scroll {
+  margin: var(--sp-4) 0 var(--sp-5);
+  border: 1px solid var(--line);
+  border-radius: var(--r-md);
+}
+
+.doc .tbl { font-size: 13.5px; }
+.doc .tbl th { padding: 9px 12px; font-size: 12px; border-bottom-color: var(--line-2); }
+.doc .tbl td { padding: 10px 12px; vertical-align: top; line-height: 1.6; }
+.doc .tbl tr:last-child td { border-bottom: 0; }
+
+.doc .tbl td .mono,
+.doc .tbl td.mono { overflow-wrap: anywhere; }
+
+.doc .tbl td code { white-space: nowrap; }
+
+@media (max-width: 719px) {
+  .doc .tbl--stack { font-size: 13.5px; }
+  .doc .tbl--stack td { min-width: 0; padding: 7px 0; }
+  .doc .tbl--stack tr { padding: 8px 0; }
+  .doc .tbl--stack td::before { font-size: 12px; letter-spacing: .04em; }
+  .doc .tbl--stack td > * { min-width: 0; }
+  /* 竖屏卡片里 `code` 允许折行：否则 not_an_ai_endpoint 这类长串会把行撑破 */
+  .doc .tbl td code { white-space: normal; overflow-wrap: anywhere; }
+}
+
+/* ---------- 提示块 ---------- */
+.doc .callout {
+  margin: var(--sp-4) 0 var(--sp-5);
+  padding: 13px 16px;
+  max-width: 76ch;
+  font-size: 13.5px;
+  line-height: 1.65;
+}
+.doc .callout p { margin: 0; max-width: none; }
+
+/* ---------- 安全承诺 ---------- */
+.docs__promises {
+  display: grid;
+  gap: var(--sp-4);
+  margin: var(--sp-4) 0 var(--sp-5);
+  padding: var(--sp-4) 0;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+}
+@media (min-width: 640px) {
+  .docs__promises { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--sp-5); }
+}
+
+.docs__promise { min-width: 0; }
+
+.docs__promise-k {
+  margin: 0 0 6px;
+  padding-left: 10px;
+  border-left: 2px solid var(--accent);
+  font-family: var(--font-mono);
+  font-size: 12.5px;
+  font-weight: 500;
+  letter-spacing: .01em;
+  color: var(--text);
+  overflow-wrap: anywhere;
+}
+.docs__promise p.small { margin: 0; line-height: 1.6; }
+.docs__promise .mono { color: var(--text-2); overflow-wrap: anywhere; }
+
+/* ---------- 常见问题 ---------- */
+.doc #faq ~ h3 { margin-top: var(--sp-5); }
+
+/* ---------- 文档内表格：横向滚动交给表格自己，章节标题不被宽度拖走 ---------- */
+.docs-page .wrap,
+.docs,
+.doc { min-width: 0; }
+
+.docs-page .table-scroll { max-width: 100%; }
+
+/* ---------- 总览页的主题卡片 ---------- */
+.docs__cards {
+  display: grid;
+  gap: var(--sp-3);
+  margin: var(--sp-4) 0 var(--sp-5);
+}
+@media (min-width: 640px) {
+  .docs__cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+.docs__card {
+  display: grid;
+  gap: 4px;
+  padding: 14px 16px;
+  border: 1px solid var(--line);
+  border-radius: var(--r-md);
+  background: var(--bg-2);
+  transition: border-color var(--dur) var(--ease), background-color var(--dur) var(--ease);
+}
+.docs__card:hover { border-color: var(--accent); background: var(--surface-2); }
+
+.docs__card-k {
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--text);
+}
+
+/* ---------- 上一篇 / 下一篇 ---------- */
+.docs__pager {
+  display: flex;
+  flex-wrap: wrap;
+  gap: clamp(24px, 4vw, 48px);
+  justify-content: space-between;
+  margin-top: clamp(36px, 5vw, 56px);
+  padding-top: var(--sp-5);
+  border-top: 1px solid var(--line);
+}
+
+.docs__pager-link {
+  display: grid;
+  gap: 4px;
+  /* 两条链接各自占一段（不挤在一起），空间不足时换行并保持大间距 */
+  flex: 1 1 240px;
+  max-width: 46%;
+  min-width: 0;
+  padding: 12px 16px;
+  border: 1px solid var(--line);
+  border-radius: var(--r-md);
+  color: var(--text);
+  font-size: 13.5px;
+  line-height: 1.4;
+}
+.docs__pager-link:hover { border-color: var(--accent); background: var(--surface-2); }
+.docs__pager-link--next { margin-left: auto; text-align: right; }
+
+@media (min-width: 980px) {
+  /* 桌面端让「上一篇 / 下一篇」与正文左边界对齐，不被目录挤偏 */
+  .docs__pager { padding-left: calc(212px + clamp(28px, 4.5vw, 60px)); }
+}

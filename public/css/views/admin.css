@@ -1,0 +1,254 @@
+/* 站点管理视图 —— 只使用 veil.css 的令牌与组件类 */
+
+.admin__deny { margin-bottom: var(--sp-5); }
+
+/* ---------- 概览 KPI ---------- */
+.admin__kpis {
+  margin: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 142px), 1fr));
+  gap: 1px;
+  border: 1px solid var(--line);
+  border-radius: var(--r-md);
+  background: var(--line);
+  overflow: hidden;
+}
+
+.admin__kpi {
+  display: grid;
+  gap: 3px;
+  align-content: start;
+  padding: 14px 16px;
+  background: var(--surface);
+  min-width: 0;
+}
+
+.admin__kpi-label {
+  font-size: 11.5px;
+  font-weight: 500;
+  letter-spacing: .04em;
+  color: var(--muted);
+}
+
+.admin__kpi-value {
+  margin: 0;
+  font-size: clamp(24px, 2.8vw, 30px);
+  font-weight: 300;
+  line-height: 1.15;
+  letter-spacing: -.03em;
+  color: var(--text);
+}
+
+.admin__kpi-foot {
+  margin: 0;
+  font-size: 11.5px;
+  color: var(--muted);
+  overflow-wrap: anywhere;
+}
+
+/* ---------- 键值清单 ---------- */
+.admin__kv {
+  margin: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
+  gap: 0 var(--sp-6);
+}
+
+.admin__kv > div {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--sp-3);
+  padding: 9px 0;
+  border-bottom: 1px solid var(--line);
+  font-size: 12.5px;
+}
+
+.admin__kv--single { grid-template-columns: minmax(0, 1fr); }
+
+.admin__kv dt {
+  color: var(--muted);
+  font-size: 11.5px;
+  flex: none;
+}
+
+.admin__kv dd {
+  margin: 0;
+  min-width: 0;
+  text-align: right;
+  color: var(--text-2);
+  overflow-wrap: anywhere;
+}
+
+/* ---------- 平台统计 ---------- */
+.admin__head { flex-wrap: wrap; }
+
+.admin__totals {
+  margin: 0 0 var(--sp-4);
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 120px), 1fr));
+  gap: 1px;
+  border: 1px solid var(--line);
+  border-radius: var(--r-md);
+  background: var(--line);
+  overflow: hidden;
+}
+
+.admin__total {
+  display: grid;
+  gap: 2px;
+  padding: 12px 14px;
+  background: var(--surface);
+  min-width: 0;
+}
+
+.admin__total-label {
+  font-size: 11px;
+  letter-spacing: .05em;
+  color: var(--muted);
+}
+
+.admin__total-value {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  font-size: 18px;
+  font-weight: 400;
+  letter-spacing: -.02em;
+  color: var(--text);
+  overflow-wrap: anywhere;
+}
+
+.admin__chart {
+  border: 1px solid var(--line);
+  border-radius: var(--r-md);
+  background: var(--bg-2);
+  padding: var(--sp-2) var(--sp-3);
+  min-height: 120px;
+  overflow: hidden;
+}
+
+.admin__chart-ph {
+  margin: 0;
+  padding: var(--sp-6) var(--sp-3);
+  text-align: center;
+  font-size: 12.5px;
+  color: var(--muted);
+}
+
+.admin__svg {
+  display: block;
+  width: 100%;
+  height: 200px;
+}
+
+.admin__area {
+  fill: color-mix(in srgb, var(--accent) 14%, transparent);
+  stroke: none;
+}
+
+.admin__line {
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 1.6;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+
+.admin__line--out {
+  stroke: var(--text-2);
+  stroke-dasharray: 4 3;
+  opacity: .9;
+}
+
+.admin__legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-4);
+  margin-top: var(--sp-3);
+  font-size: 11.5px;
+  color: var(--muted);
+}
+
+.admin__legend-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.admin__swatch {
+  display: inline-block;
+  width: 16px;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--accent);
+}
+
+.admin__swatch--out {
+  background: var(--text-2);
+  opacity: .85;
+}
+
+/* ---------- 筛选 / 表单 ---------- */
+.admin__filter {
+  width: min(100%, 240px);
+  min-height: 34px;
+  padding: 6px 10px;
+  font-size: 13px;
+}
+
+.admin__ttl {
+  width: auto;
+  max-width: 130px;
+  min-height: 32px;
+  padding: 4px 30px 4px 10px;
+  font-size: 12.5px;
+}
+
+.admin__scroll { max-height: 420px; overflow: auto; }
+
+.admin__form {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 190px), 1fr));
+  gap: var(--sp-3);
+  align-items: start;
+}
+
+.admin__result {
+  margin-top: var(--sp-4);
+  padding: var(--sp-3) var(--sp-4);
+  border: 1px solid var(--line-2);
+  border-radius: var(--r-md);
+  background: var(--surface-2);
+}
+
+.admin__result-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: var(--sp-2);
+  margin-top: var(--sp-2);
+}
+
+/* ---------- 维护 ---------- */
+.admin__maint {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--sp-5);
+  align-items: start;
+}
+
+@media (min-width: 860px) {
+  .admin__maint { grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); }
+}
+
+.admin__kv .dim { color: var(--muted); }
+
+@media (max-width: 560px) {
+  .admin__svg { height: 160px; }
+  .admin__filter { width: 100%; }
+  .admin__ttl { max-width: none; width: 100%; }
+  .admin__result-row { grid-template-columns: minmax(0, 1fr); }
+  .admin__kv > div { justify-content: flex-start; }
+  .admin__kv dd { text-align: left; }
+}

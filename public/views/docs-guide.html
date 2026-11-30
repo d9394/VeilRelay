@@ -1,0 +1,196 @@
+<section class="section docs-page">
+  <div class="wrap">
+    <div class="docs">
+      <aside class="docs__side">
+        <div class="docs__pages" id="docs-pages" role="navigation" aria-label="文档分页"></div>
+        <div class="docs__toc" id="docs-toc" role="navigation" aria-label="本页目录">
+          <p class="docs__toc-title">本页</p>
+          <div class="docs__toc-list table-scroll" id="docs-toc-list"></div>
+        </div>
+      </aside>
+
+      <article class="doc">
+        <header class="docs__intro">
+          <p class="eyebrow">文档 · 协议与调用</p>
+          <h1>协议、路径与互译</h1>
+          <p class="lead">
+            客户端可继续使用原有协议与路径；平台按路径后缀判断协议类型，再决定是否互译，
+            媒体类端点原样转发。
+          </p>
+        </header>
+
+        <h2 id="protocols">支持的协议与路径</h2>
+        <p>所有请求都发在托管地址（<span class="mono">/u/:username/:slug</span>）后面，下表把常见端点列全了。</p>
+        <div class="table-scroll">
+          <table class="tbl tbl--stack">
+            <thead><tr><th>协议</th><th>路径</th><th>说明</th></tr></thead>
+            <tbody>
+              <tr>
+                <td data-label="协议"><span class="badge">OpenAI</span></td>
+                <td class="mono" data-label="路径">/u/<wbr>:username/<wbr>:slug/<wbr>v1/<wbr>chat/completions</td>
+                <td data-label="说明">聊天补全，支持流式（SSE）</td>
+              </tr>
+              <tr>
+                <td data-label="协议"><span class="badge">OpenAI</span></td>
+                <td class="mono" data-label="路径">/u/<wbr>:username/<wbr>:slug/<wbr>v1/<wbr>models</td>
+                <td data-label="说明">上游模型列表，按当前 Key 的黑白名单过滤后返回</td>
+              </tr>
+              <tr>
+                <td data-label="协议"><span class="badge">OpenAI</span></td>
+                <td class="mono" data-label="路径">/u/<wbr>:username/<wbr>:slug/<wbr>v1/<wbr>responses</td>
+                <td data-label="说明">Responses API（Codex 等客户端），支持流式事件</td>
+              </tr>
+              <tr>
+                <td data-label="协议"><span class="badge">Anthropic</span></td>
+                <td class="mono" data-label="路径">/u/<wbr>:username/<wbr>:slug/<wbr>v1/<wbr>messages</td>
+                <td data-label="说明">x-api-key 或任意鉴权头都可以</td>
+              </tr>
+              <tr>
+                <td data-label="协议"><span class="badge">Gemini</span></td>
+                <td class="mono" data-label="路径">/u/<wbr>:username/<wbr>:slug/<wbr>v1beta/<wbr>models/<wbr>:model:<wbr>generateContent</td>
+                <td data-label="说明">:streamGenerateContent 也可以</td>
+              </tr>
+              <tr>
+                <td data-label="协议"><span class="badge badge--muted">媒体</span></td>
+                <td class="mono" data-label="路径">/v1/images/generations · /v1/audio/speech · /v1/videos</td>
+                <td data-label="说明">原样转发，不做协议互译</td>
+              </tr>
+              <tr>
+                <td data-label="协议"><span class="badge badge--muted">其他</span></td>
+                <td class="mono" data-label="路径">其余路径 · 上游返回 HTML</td>
+                <td data-label="说明">404 not_an_ai_endpoint，不转发上游、不透传 HTML</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p>
+          协议判断只看端点后缀，不看版本前缀：<code>…/messages</code> 算 Anthropic，<code>…/responses</code> 算
+          OpenAI Responses，<code>…/models/&lt;model&gt;:generateContent</code> 算 Gemini，其余（含
+          <code>…/chat/completions</code>）算 OpenAI。所以 <code>/v2/chat/completions</code>、<code>/v4/messages</code>
+          这些非 <code>/v1</code> 的写法同样会被识别并互译。
+        </p>
+        <p>
+          <b>版本自动跟随</b>：客户端写 <code>/v1</code> 视为「默认别名」，平台会把它换成上游节点自己的版本——
+          节点地址是 <code>https://host/v4</code>（或直接填成 <code>https://host/v4/messages</code> 这样的完整端点）时，
+          <code>/v1/chat/completions</code> 会自动转发到 <code>/v4/chat/completions</code>，模型列表与媒体端点同理。
+          客户端显式写 <code>/v2</code>、<code>/v4</code> 时以客户端为准（视为主动指定）。上游地址既可以只填域名，
+          也可以填到 <code>/v1/messages</code>、<code>/v1/chat/completions</code>、<code>/v1/responses</code> 这样的完整端点，
+          平台会先剥掉端点后缀再拼接，不会出现 <code>/v1/messages/v1/messages</code>。
+        </p>
+        <p>
+          <b>版本段可以省略</b>：<code>/chat/completions</code>、<code>/responses</code>、<code>/messages</code>、
+          <code>/models</code> 这类不带 <code>/vn</code> 的写法，发上游前会自动补上版本命名空间——
+          <code>/chat/completions</code> 会被转发到 <code>/v1/chat/completions</code>，节点是 <code>/v4</code>
+          就转发到 <code>/v4/chat/completions</code>，Gemini 的生成路径则补成 <code>/v1beta/models/…:generateContent</code>。
+          <code>/models</code> 会按 Key 创建时选定的协议去拉取：Gemini Key 拉 <code>/v1beta/models</code>，
+          其余协议拉 <code>/v1/models</code>；返回的清单形状也跟着你调用的协议转换
+          （Gemini 的 <code>models[]</code> ↔ OpenAI/Anthropic 的 <code>data[]</code>）。
+        </p>
+
+        <h2 id="translate">协议互译</h2>
+        <p>
+          如果请求协议与该 Key 的上游协议不同，平台会先把请求转换为统一格式，再按上游协议重建；
+          返回时同样译回你使用的协议，流式响应逐段翻译。
+        </p>
+        <div class="table-scroll">
+          <table class="tbl tbl--stack">
+            <thead><tr><th>转换项</th><th>取值</th></tr></thead>
+            <tbody>
+              <tr><td data-label="转换项">system</td><td data-label="取值">OpenAI messages 里的 system/developer ↔ Anthropic 顶层 system ↔ Gemini systemInstruction ↔ Responses 顶层 instructions</td></tr>
+              <tr><td data-label="转换项">消息体</td><td data-label="取值">Chat 的 messages ↔ Anthropic messages ↔ Gemini contents ↔ Responses 的 input（字符串或 item 数组）</td></tr>
+              <tr><td data-label="转换项">max_tokens</td><td data-label="取值">Anthropic 必填，缺省补 1024；Gemini 换成 generationConfig.maxOutputTokens；Responses 换成 max_output_tokens</td></tr>
+              <tr><td data-label="转换项">stop</td><td data-label="取值">OpenAI stop ↔ Anthropic stop_sequences ↔ Gemini stopSequences（Responses 无对应字段，静默丢弃）</td></tr>
+              <tr><td data-label="转换项">用量</td><td data-label="取值">prompt/completion ↔ input/output ↔ promptTokenCount/candidatesTokenCount；Responses 的 input/output_tokens 同 Chat 口径；缓存统一记为 cached</td></tr>
+              <tr><td data-label="转换项">结束原因</td><td data-label="取值">stop/end_turn/STOP/response.completed ↔ length/max_tokens/MAX_TOKENS/response.incomplete ↔ content_filter/SAFETY</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="docs__code">
+          <div class="docs__code-top">
+            <button class="btn btn--sm btn--ghost" type="button" data-copy="c2">复制</button>
+          </div>
+          <pre class="pre"><code id="c2"># SITE 已按当前访问地址自动填好（换域名/端口打开会自动变）
+SITE='https://你的站点地址'
+
+# OpenAI 客户端 → Anthropic 上游（平台自动互译）
+curl "$SITE/u/alice/9fQ2x7Kd4m/v1/chat/completions" \
+  -H 'content-type: application/json' \
+  -d '{"model":"claude-3-5-sonnet-latest","stream":true,
+       "messages":[{"role":"system","content":"be terse"},{"role":"user","content":"hi"}]}'
+
+# Responses 客户端（Codex 等）→ 任意上游，同样自动互译
+curl "$SITE/u/alice/9fQ2x7Kd4m/v1/responses" \
+  -H 'content-type: application/json' \
+  -d '{"model":"gpt-4o-mini","input":"hi","stream":true}'</code></pre>
+        </div>
+
+        <h2 id="media">媒体与文件</h2>
+        <p>
+          生图、多模态带图、视频、语音合成（TTS）与语音转写（STT）都可以通过托管地址直接使用。
+          这些端点不做协议互译，路径、查询串和请求体原样转给上游（上游需支持对应端点）。
+        </p>
+        <ul>
+          <li><b>生图</b>：<code>/v1/images/generations</code>、<code>/v1/images/edits</code>。</li>
+          <li><b>语音</b>：<code>/v1/audio/speech</code>、<code>/v1/audio/transcriptions</code>、<code>/v1/audio/translations</code>。</li>
+          <li><b>视频</b>：<code>/v1/videos</code> 及其子路径。</li>
+          <li><b>多模态聊天</b>：图片 URL 或 base64 <code>image_url</code> / <code>inline_data</code> 均可；跨协议聊天时会在 OpenAI / Anthropic / Gemini 的图片格式之间互译。</li>
+        </ul>
+        <p>
+          multipart 与二进制请求体按原始字节转发，不会被当作文本损坏；音频 / 图片 / 视频等非 JSON 响应边收边发，
+          不整体缓冲。请求体默认上限为 64MB。
+          媒体端点中的 <code>model</code>（JSON 或 multipart 文本字段）同样受模型黑白名单约束，并按「每次」价格计费。
+        </p>
+
+        <h2 id="limits">限流与总额度</h2>
+        <ul>
+          <li><b>按整个 Key</b>：该 Key 的所有调用方合并计算每分钟请求数与 token 数，不区分调用方来源。</li>
+          <li><b>总量额度</b>：累计 token、累计花费与累计调用次数，任一用完都会返回 <code>403</code>（<code>total_request_limit_exceeded</code> 表示次数用完）；重新开始的方法见下文「重置累计用量」。</li>
+          <li>填 <code>0</code> 表示不限制。被限流会返回 <code>429</code>，并在响应中说明需等待的秒数（<code>Retry-After</code>）。</li>
+        </ul>
+        <p>
+          每分钟 token 数会在请求前按 <code>ceil(文本字符数 / 4) + max_tokens</code> 预留，图片 / 音频等 base64
+          大字段不计入估算，避免一张图就把 TPM 撞满；响应后再按真实用量结算。5 分钟粒度的明细曲线保留 30 天，
+          累计总量不修剪，可长期查看。
+        </p>
+        <p>
+          中继连续失败超过阈值时返回 <code>429</code>，错误体是 <code>rate_limited</code>，并带上
+          <code>scope: "slug"</code> 与 <code>retryAfter</code> 秒数，客户端按这个秒数退避即可。
+        </p>
+
+        <h3 id="reset-usage">重置累计用量</h3>
+        <p>
+          总量额度是按这把 Key 累计用掉的 token 和花费算的。额度用完不必删掉重建，把累计数字清零就能从头开始，
+          托管地址、slug 和已有统计都还在。
+        </p>
+        <ol class="steps">
+          <li>在 Key 列表点「限额」。</li>
+          <li>填好这把 Key 的 slug（必填，用来确认是你本人）。</li>
+          <li>点「重置累计用量」，在确认框里再点一次。</li>
+        </ol>
+        <ul>
+          <li>已累计的 token、花费与调用次数清零，总 token 上限、总金额上限和总调用次数上限重新开始计算。</li>
+          <li>历史用量曲线和统计图表保留，只是不再占用剩余额度。</li>
+          <li>操作不可撤销；重置只改累计数字，不动限流、价格、模型范围与有效期。</li>
+        </ul>
+
+        <h2 id="public">把 Key 提供给其他人使用</h2>
+        <p>
+          需要把 Key 提供给多人使用时，打开 <a class="link" href="/public">公开 Key</a> 页，填入该 Key 的 slug，
+          即可登记到公开目录：任何人都能查看并复制 <code>baseurl</code>，也能查看（由你决定是否公开的）
+          剩余额度与到期时间。
+        </p>
+        <ul>
+          <li>公开的内容只有 slug、备注、协议、到期时间、可用模型与剩余额度；<b>上游地址与上游原始 Key 不会出现在任何公开接口中</b>。</li>
+          <li><b>公开即等于交出这条地址的使用权</b>：取得 slug 的人都能调用，消耗的是你的额度；限流、总额度与模型范围仍然照常生效。</li>
+          <li>不再公开时点条目上的「取消公开」，条目会立即从列表消失；Key 过期后其他人无法看到，删除 Key 时条目同步移除。</li>
+        </ul>
+        <p class="small dim">
+          只需提供给特定的人时，无需公开：将 <code>当前站点/u/用户名/slug</code> 直接发给对方即可。
+        </p>
+      </article>
+    </div>
+
+    <div class="docs__pager" id="docs-pager"></div>
+  </div>
+</section>

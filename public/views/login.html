@@ -1,0 +1,84 @@
+<section class="section auth">
+  <div class="wrap auth__grid">
+    <div class="auth__pitch">
+      <p class="eyebrow">sign in</p>
+      <h1>欢迎回到<br>帷渡之后</h1>
+      <p class="lead">登录后可管理托管的 Key、查看用量曲线，并使用积分创建新 Key。签到、邀请与兑换码均可获得积分。</p>
+      <ul class="auth__list">
+        <li><span class="auth__ico" data-icon="shield"></span><span><b>密钥全程加密</b>　AES-256-GCM 加密保存，解封钥匙由 slug 现场派生，不写入存储，也不进入日志。</span></li>
+        <li><span class="auth__ico" data-icon="lock"></span><span><b>只分享一条地址</b>　客户端照常填 Base URL，上游密钥留在帷幕后。</span></li>
+        <li><span class="auth__ico" data-icon="chart"></span><span><b>用量看得见</b>　按天、按 Key、按模型拆分的 token 与花费曲线。</span></li>
+      </ul>
+    </div>
+
+    <div class="auth__panel">
+      <h2 class="auth__title">登录</h2>
+      <p class="auth__sub">用户名或邮箱 + 密码（先过人机验证）；也可以直接用邮箱验证码登录。</p>
+
+      <div class="seg login__mode" id="login-mode" role="tablist" aria-label="登录方式">
+        <button class="seg__item" type="button" role="tab" data-mode="password" aria-selected="true">密码登录</button>
+        <button class="seg__item" type="button" role="tab" data-mode="code" aria-selected="false">邮箱验证码</button>
+      </div>
+
+      <form id="form-login" class="form-grid" novalidate>
+        <label class="field">
+          <span class="field__label">用户名或邮箱</span>
+          <input class="input" id="username" name="username" autocomplete="username" spellcheck="false" autofocus required>
+          <span class="field__hint">绑定过邮箱的账号可以直接填邮箱地址。</span>
+        </label>
+        <label class="field">
+          <span class="field__label">密码</span>
+          <input class="input" id="password" name="password" type="password" autocomplete="current-password" required>
+        </label>
+        <div class="captcha">
+          <div class="captcha__bar">
+            <span class="captcha__label">人机验证</span>
+            <span class="captcha__q nums" id="login-pw-captcha-q">点击复选框完成验证</span>
+            <button class="btn btn--sm btn--ghost captcha__refresh" id="login-pw-captcha-refresh" type="button">我不是机器人</button>
+          </div>
+          <label class="field mt-3" hidden>
+            <span class="field__label">答案</span>
+            <input class="input" id="login-pw-captcha-a" inputmode="numeric" autocomplete="off" placeholder="自动完成">
+          </label>
+        </div>
+        <p class="msg" id="msg" role="status" aria-live="polite"></p>
+        <button class="btn btn--primary btn--block" id="submit" type="submit">登录</button>
+      </form>
+
+      <!-- 邮箱验证码表单默认隐藏；由全局 [hidden] 规则 + login.js 的 showForm() 共同保证只显示一套 -->
+      <form id="form-login-code" class="form-grid" hidden novalidate>
+        <label class="field">
+          <span class="field__label">邮箱</span>
+          <input class="input" id="login-email" type="email" autocomplete="email" spellcheck="false" placeholder="you@example.com">
+          <span class="field__hint" id="login-email-hint">验证码会发到这个邮箱；账号需先绑定过邮箱。</span>
+        </label>
+
+        <div class="captcha">
+          <div class="captcha__bar">
+            <span class="captcha__label">人机验证</span>
+            <span class="captcha__q nums" id="login-captcha-q">点击复选框完成验证</span>
+            <button class="btn btn--sm btn--ghost captcha__refresh" id="login-captcha-refresh" type="button">我不是机器人</button>
+          </div>
+          <label class="field mt-3" hidden>
+            <span class="field__label">答案</span>
+            <input class="input" id="login-captcha-a" inputmode="numeric" autocomplete="off" placeholder="自动完成">
+          </label>
+        </div>
+
+        <div class="field">
+          <span class="field__label">邮箱验证码</span>
+          <div class="login__row">
+            <input class="input" id="login-code" inputmode="numeric" maxlength="6" autocomplete="one-time-code"
+              spellcheck="false" placeholder="6 位数字">
+            <button class="btn btn--sm btn--ghost" id="login-send" type="button">发送验证码</button>
+          </div>
+        </div>
+
+        <p class="msg" id="login-code-msg" role="status" aria-live="polite"></p>
+        <button class="btn btn--primary btn--block" id="login-code-submit" type="submit">验证码登录</button>
+      </form>
+
+      <p class="auth__foot">还没有账号？<a class="link" href="/register">用邀请码注册</a>　·　<a class="link" href="/reset">忘记密码</a></p>
+    </div>
+  </div>
+</section>

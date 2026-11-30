@@ -1,0 +1,41 @@
+/* 用户列表（/admin/users）—— 只放这一页特有的排布，颜色/间距全部用设计令牌 */
+
+.admin-users .card__head.au__head {
+  align-items: flex-start;
+  gap: var(--sp-3);
+}
+
+.au__tools {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: var(--sp-2);
+}
+
+.au__search {
+  min-width: 240px;
+  margin: 0;
+}
+
+/* 竖屏：查询框与身份筛选各占一行，按钮不被挤成一行小字 */
+@media (max-width: 719px) {
+  .admin-users .card__head.au__head {
+    flex-direction: column;
+  }
+
+  .au__tools {
+    width: 100%;
+    justify-content: flex-start;
+  }
+
+  .au__search {
+    min-width: 0;
+    width: 100%;
+  }
+
+  .au__tools .seg {
+    width: 100%;
+    overflow-x: auto;
+  }
+}

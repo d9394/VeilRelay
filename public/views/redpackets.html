@@ -1,0 +1,84 @@
+<section class="section section--tight rp">
+  <div class="wrap">
+    <div class="page-head">
+      <div>
+        <p class="eyebrow">red packet</p>
+        <h1>红包</h1>
+        <p>将一条 Key 的额度划分为若干份，领取者获得一条临时接入地址。</p>
+      </div>
+      <div class="row row--tight">
+        <a class="btn btn--sm btn--ghost" href="/keys">
+          <span data-icon="key"></span><span>返回密钥</span>
+        </a>
+        <button class="btn btn--sm btn--ghost" id="rp-reload" type="button">
+          <span data-icon="refresh"></span><span>刷新</span>
+        </button>
+      </div>
+    </div>
+
+    <div class="card rp-form">
+      <div class="card__head">
+        <div>
+          <p class="card__title">发一个红包</p>
+          <p class="card__sub" id="rp-cost">读取中…</p>
+        </div>
+      </div>
+      <form class="field-row field-row--2" id="rp-create">
+        <label class="field">
+          <span class="field__label">Key 的 slug</span>
+          <input class="input" id="rp-slug" type="password" autocomplete="off" spellcheck="false" placeholder="自己的 Key">
+        </label>
+        <label class="field">
+          <span class="field__label">类型</span>
+          <select class="select" id="rp-type">
+            <option value="lucky">拼手气</option>
+            <option value="normal">普通</option>
+          </select>
+        </label>
+        <label class="field">
+          <span class="field__label">额度单位</span>
+          <select class="select" id="rp-unit">
+            <option value="tokens">token 数</option>
+            <option value="requests">调用次数</option>
+            <option value="cost">金额（美元）</option>
+          </select>
+        </label>
+        <label class="field">
+          <span class="field__label" id="rp-amount-label">总限额</span>
+          <input class="input" id="rp-amount" type="number" min="1" step="1" placeholder="1000000" inputmode="numeric">
+        </label>
+        <label class="field">
+          <span class="field__label">份数</span>
+          <input class="input" id="rp-count" type="number" min="1" max="100" step="1" value="5" inputmode="numeric">
+        </label>
+        <label class="field">
+          <span class="field__label">领取截止（小时）</span>
+          <input class="input" id="rp-claim-hours" type="number" min="1" max="24" step="1" value="24" inputmode="numeric">
+          <span class="field__hint">最多 24 小时</span>
+        </label>
+        <label class="field">
+          <span class="field__label">地址有效期（小时）</span>
+          <input class="input" id="rp-grant-hours" type="number" min="1" max="24" step="1" value="24" inputmode="numeric">
+          <span class="field__hint">最多 24 小时</span>
+        </label>
+        <label class="field">
+          <span class="field__label">未使用自动回收（小时）</span>
+          <input class="input" id="rp-idle" type="number" min="0" max="24" step="1" inputmode="numeric" placeholder="跟站点默认">
+          <span class="field__hint">0 = 关闭；留空 = 跟站点设置</span>
+        </label>
+        <label class="field">
+          <span class="field__label">备注（可选）</span>
+          <input class="input" id="rp-note" type="text" maxlength="60" placeholder="60 字以内">
+        </label>
+        <div class="row row--tight rp-form__foot">
+          <button class="btn btn--primary" type="submit" id="rp-submit">发红包</button>
+        </div>
+      </form>
+    </div>
+
+    <div class="rp__toolbar">
+      <p class="small dim mb-0" id="rp-summary">读取中…</p>
+    </div>
+    <div class="rp__list" id="rp-list" aria-live="polite"></div>
+  </div>
+</section>

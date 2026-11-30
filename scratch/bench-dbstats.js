@@ -1,0 +1,23 @@
+// 只读探查线上库规模：作为优化前的量化基线（不改任何数据）。
+'use strict';
+const { DatabaseSync } = require('node:sqlite');
+const path = require('path');
+const db = new DatabaseSync(path.join(__dirname, '..', 'data', 'veil.db'), { readOnly: true });
+const q = (sql) => db.prepare(sql).all();
+const one = (sql) => db.prepare(sql).get();
+console.log('users            ', one('SELECT COUNT(*) n FROM users').n);
+console.log('app_keys         ', one('SELECT COUNT(*) n FROM app_keys').n);
+console.log('stat_buckets rows', one('SELECT COUNT(*) n FROM stat_buckets').n);
+console.log('stat_lifetime    ', one('SELECT COUNT(*) n FROM stat_lifetime').n);
+console.log('stat scopes      ', one('SELECT COUNT(DISTINCT scope) n FROM stat_buckets').n);
+console.log('last_proxy rows  ', one('SELECT COUNT(*) n FROM stat_last_proxy').n);
+console.log('docs             ', one('SELECT COUNT(*) n FROM docs').n);
+console.log('keys avg bytes   ', one('SELECT AVG(LENGTH(enc_key)+LENGTH(enc_base_url)+LENGTH(model_pricing)+LENGTH(models)+LENGTH(model_policy)+LENGTH(total_usage)) n FROM app_keys').n);
+console.log('users avg bytes  ', one('SELECT AVG(LENGTH(tokens)+LENGTH(points_log)) n FROM users').n);
+console.log('--- top scopes ---');
+for (const r of q('SELECT scope, COUNT(*) n FROM stat_buckets GROUP BY scope ORDER BY n DESC LIMIT 8')) console.log(String(r.scope).padEnd(28), r.n);
+console.log('--- bucket time span ---');
+console.log(one('SELECT MIN(bucket_start) a, MAX(bucket_start) b FROM stat_buckets'));
+console.log('--- docs names ---');
+for (const r of q('SELECT name, LENGTH(body) n FROM docs ORDER BY n DESC')) console.log(String(r.name).padEnd(24), r.n);
+db.close();

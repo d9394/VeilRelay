@@ -1,0 +1,29 @@
+<section class="section section--tight keys">
+  <div class="wrap">
+    <div class="page-head">
+      <div>
+        <p class="eyebrow">keys</p>
+        <h1>密钥</h1>
+        <p>每条 Key 对应一条托管地址和一个 slug。上游密钥用 AES-256-GCM 加密保存，slug 不落盘、不进日志。托管地址直接作为 baseurl，API Key 留空或任意填写。</p>
+      </div>
+      <div class="row row--tight">
+        <a class="btn btn--sm btn--ghost" href="/query">
+          <span data-icon="search"></span><span>查询</span>
+        </a>
+        <a class="btn btn--sm btn--ghost" href="/redpackets">
+          <span data-icon="coins"></span><span>红包</span>
+        </a>
+        <button class="btn btn--sm btn--ghost" id="keys-reload" type="button">
+          <span data-icon="refresh"></span><span>刷新</span>
+        </button>
+        <button class="btn btn--primary" id="keys-create" type="button">
+          <span data-icon="plus"></span><span>新建 Key</span>
+        </button>
+      </div>
+    </div>
+
+    <div class="keys__summary" id="keys-summary" hidden></div>
+    <div id="keys-pager" hidden></div>
+    <div class="keys__list" id="keys-list" aria-live="polite"></div>
+  </div>
+</section>

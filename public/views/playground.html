@@ -1,0 +1,121 @@
+<section class="section section--tight pg-page">
+  <div class="wrap">
+    <div class="page-head">
+      <div>
+        <p class="eyebrow">playground</p>
+        <h1>接口游乐场</h1>
+        <p>把请求直接发到托管地址，试试口令、流式输出与错误处理。</p>
+      </div>
+      <div class="row row--tight">
+        <span class="badge badge--muted" id="pg-state">未填写目标</span>
+      </div>
+    </div>
+
+    <div class="pg">
+      <div class="stack">
+        <section class="card" aria-labelledby="pg-target-title">
+          <div class="card__head">
+            <div>
+              <p class="eyebrow">目标</p>
+              <h3 class="card__title mt-2" id="pg-target-title">连接设置</h3>
+              <p class="card__sub">地址只由「用户名 + slug」拼成，slug 不落盘、不进日志。</p>
+            </div>
+          </div>
+
+          <label class="field">
+            <span class="field__label">托管链接（可选，自动填用户名与 slug）</span>
+            <div class="row row--tight">
+              <input class="input" id="pg-link" autocomplete="off" spellcheck="false"
+                placeholder="https://站点/u/用户名/slug 或只粘贴 /u/..." style="flex:1">
+              <button class="btn btn--sm" id="pg-link-parse" type="button">解析</button>
+            </div>
+            <span class="field__hint">整条地址、带 <span class="mono">/v1/chat/completions</span> 尾巴的、或只有 <span class="mono">/u/用户名/slug</span> 一段，都能认出来。</span>
+          </label>
+
+          <label class="field mt-3">
+            <span class="field__label">用户名</span>
+            <input class="input" id="pg-user" autocomplete="username" spellcheck="false" placeholder="发布这条地址的用户名">
+            <span class="field__hint" id="pg-user-hint">默认填你自己；测试别人的地址时填对方用户名。</span>
+          </label>
+
+          <label class="field mt-3">
+            <span class="field__label">slug（这条地址的开门口令）</span>
+            <input class="input" id="pg-slug" autocomplete="off" spellcheck="false" placeholder="创建 Key 时设置的 slug">
+            <span class="field__hint">只用来拼出地址，不会被保存，也不会出现在列表里。</span>
+          </label>
+
+          <div class="field mt-3">
+            <label class="field__label" for="pg-model">模型</label>
+            <div class="pg__model-row">
+              <select class="select" id="pg-model-select" aria-label="从上游读取的模型列表">
+                <option value="">手动输入…</option>
+              </select>
+              <button class="btn btn--sm" id="pg-fetch-models" type="button">获取列表</button>
+            </div>
+            <input class="input mt-2" id="pg-model" autocomplete="off" spellcheck="false" placeholder="gpt-4o-mini">
+            <span class="field__hint" id="pg-model-hint">可直接填模型名；填好用户名与 slug 后，可点「获取列表」从上游读取并选择。</span>
+          </div>
+
+          <label class="field mt-3">
+            <span class="field__label">system prompt（可选）</span>
+            <textarea class="textarea" id="pg-system" rows="2" placeholder="例如：你是一个简洁的中文助手。"></textarea>
+          </label>
+
+          <label class="switch mt-4">
+            <input type="checkbox" id="pg-stream" checked>
+            <span class="switch__track"></span>
+            <span>流式输出</span>
+          </label>
+
+          <div class="field mt-4">
+            <span class="field__label">请求地址</span>
+            <input class="input mono" id="pg-target" readonly value="" placeholder="填写用户名与 slug 后自动生成">
+          </div>
+        </section>
+
+        <section class="card" aria-labelledby="pg-curl-title">
+          <div class="card__head">
+            <div>
+              <p class="eyebrow">curl</p>
+              <h3 class="card__title mt-2" id="pg-curl-title">命令行片段</h3>
+              <p class="card__sub">复制到终端即可复现同一请求。</p>
+            </div>
+          </div>
+          <pre class="pre pg__curl" id="pg-curl">填写用户名与 slug 后生成</pre>
+          <div class="row row--end mt-3">
+            <button class="btn btn--sm" id="pg-copy-curl" type="button">复制片段</button>
+          </div>
+        </section>
+      </div>
+
+      <section class="card pg__chat" aria-labelledby="pg-chat-title">
+        <div class="card__head">
+          <div>
+            <p class="eyebrow">chat</p>
+            <h3 class="card__title mt-2" id="pg-chat-title">对话测试</h3>
+            <p class="card__sub" id="pg-chat-sub">发一条消息，看看返回结果。</p>
+          </div>
+          <div class="pg__usage">
+            <span class="badge badge--muted" title="已含缓存命中">输入 <b id="pg-in">—</b></span>
+            <span class="badge badge--muted">输出 <b id="pg-out">—</b></span>
+            <span class="badge badge--muted" title="缓存是输入的一部分">缓存 <b id="pg-cache">—</b></span>
+            <span class="badge badge--muted" id="pg-latency">— ms</span>
+          </div>
+        </div>
+
+        <div class="pg__log" id="pg-log" aria-live="polite">
+          <p class="pg__hint">准备就绪。填写用户名和 slug 后开始对话。</p>
+        </div>
+
+        <div class="pg__composer">
+          <textarea class="textarea" id="pg-prompt" rows="2" placeholder="输入消息，Enter 发送 / Shift+Enter 换行"></textarea>
+          <div class="pg__composer-actions">
+            <button class="btn btn--primary" id="pg-send" type="button">发送</button>
+            <button class="btn btn--ghost" id="pg-clear" type="button">清空对话</button>
+          </div>
+        </div>
+        <p class="tiny dim mb-0">对话只存在本页内存里，刷新即清空；服务端不记录对话内容。</p>
+      </section>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,75 @@
+<section class="section docs-page">
+  <div class="wrap">
+    <div class="docs">
+      <aside class="docs__side">
+        <div class="docs__pages" id="docs-pages" role="navigation" aria-label="文档分页"></div>
+        <div class="docs__toc" id="docs-toc" role="navigation" aria-label="本页目录">
+          <p class="docs__toc-title">本页</p>
+          <div class="docs__toc-list table-scroll" id="docs-toc-list"></div>
+        </div>
+      </aside>
+
+      <article class="doc">
+        <header class="docs__intro">
+          <p class="eyebrow">使用文档</p>
+          <h1>VeilRelay 使用文档</h1>
+          <p class="lead">
+            上游 key 托管在平台，对外只分享一条
+            <span class="mono accent" id="relay-sample">/u/用户名/slug</span> 地址。slug 是解封口令，落盘内容只有密文；
+            取得地址的人可以使用，但看不到真实 key。文档中的示例地址会自动替换为当前访问地址。
+          </p>
+          <div class="pill-row docs__pills">
+            <span class="badge badge--accent">全程加密</span>
+            <span class="badge">口令解封</span>
+            <span class="badge">四协议互译</span>
+            <span class="badge">模型范围可控</span>
+            <span class="badge">流式输出</span>
+            <span class="badge">无需安装</span>
+          </div>
+        </header>
+
+        <h2 id="quickstart">快速开始</h2>
+        <p>使用流程共四步：创建账号、登录、创建 Key，然后将请求发往托管地址。</p>
+        <ol class="steps">
+          <li><b>创建账号</b>：账号由管理员统一分配，凭邀请码注册。站点启用邮箱验证时，注册还需填写邮箱并完成 6 位验证码校验（先完成人机验证再发送验证码）。</li>
+          <li><b>登录</b>：登录后获得 30 天有效的网页会话，只保存会话指纹；网页会话不占用访问令牌名额。账号标识可填<b>用户名或已绑定的邮箱</b>（密码登录需先完成人机验证）；绑定邮箱后可使用<b>邮箱验证码</b>免密码登录。</li>
+          <li><b>创建 Key</b>：填写 slug、上游地址、原始 key、协议与有效期，并设定限流与总量上限，每次创建消耗 10 积分。</li>
+          <li><b>调用</b>：将请求发往托管地址，鉴权头可任意填写，服务端会替换为真实 key。</li>
+        </ol>
+
+        <div class="docs__code">
+          <div class="docs__code-top">
+            <button class="btn btn--sm btn--ghost" type="button" data-copy="c1">复制</button>
+          </div>
+          <pre class="pre"><code id="c1"># SITE 会自动替换为当前访问地址
+SITE='https://你的站点地址'
+curl "$SITE/u/alice/9fQ2x7Kd4m/v1/chat/completions" \
+  -H 'content-type: application/json' \
+  -d '{"model":"gpt-4o-mini","messages":[{"role":"user","content":"hi"}]}'</code></pre>
+        </div>
+
+        <div class="callout callout--accent">
+          <p><b>slug 即口令。</b>任何取得 slug 的人都能通过这条地址消耗你的上游额度。slug 只显示一次，请立即复制保存。</p>
+        </div>
+
+        <h2 id="endpoints">托管地址与 slug</h2>
+        <p>托管地址用于提供给使用你 Key 的人，账号接口供页面与程序使用。托管地址由站点入口、用户名与 slug 三部分组成。</p>
+        <p class="docs__address"><span class="mono">/u/:username/:slug</span></p>
+        <ul>
+          <li><b>slug</b> 在创建 Key 时自行设定，长度 4–60 位；它同时是解封密钥的口令，平台只保存 <code>sha256(slug + pepper)</code> 哈希。建议使用「随机」按钮生成。</li>
+          <li>slug 创建后不再完整显示，请立即复制保存；一旦遗忘无法找回，只能删除该 Key 后重建。</li>
+          <li>地址中的用户名与 slug 必须完全一致；slug 错误或 Key 已过期均返回 <code>401</code>。</li>
+          <li>脚本、客户端与 SDK 只需把这条地址填为 Base URL；鉴权头可任意填写，平台会替换为真实 key。</li>
+        </ul>
+        <div class="callout">
+          <p>托管地址只接受 AI 接口路径（聊天、模型、图片、音频、视频、文件等）。访问根路径或其他业务路径返回 <code>404</code> not_an_ai_endpoint，不会转发到上游。若上游返回网页内容（<code>text/html</code>，通常是把上游地址填成了网站首页或网关错误页），同样拦截为 <code>404</code> not_an_ai_endpoint，正文不透传，响应中附 <code>upstreamStatus</code> 以便判断。</p>
+        </div>
+
+        <h2 id="next">按主题继续</h2>
+        <div class="docs__cards" id="docs-cards"></div>
+      </article>
+    </div>
+
+    <div class="docs__pager" id="docs-pager"></div>
+  </div>
+</section>

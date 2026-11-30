@@ -1,0 +1,59 @@
+<section class="section section--tight admin-users">
+  <div class="wrap">
+    <div class="page-head">
+      <div>
+        <p class="eyebrow">admin · users</p>
+        <h1>用户列表</h1>
+        <p>全站账号都在这里：按用户名、邮箱、ID 或身份查询，可以调身份、删账号。首位管理员可以操作所有人，其余管理员只能查看。</p>
+      </div>
+      <div class="row row--tight">
+        <button class="btn btn--sm btn--ghost" id="au-reload" type="button">
+          <span data-icon="refresh"></span><span>刷新</span>
+        </button>
+        <a class="btn btn--sm" href="/admin">回管理</a>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card__head au__head">
+        <div>
+          <p class="eyebrow">查询</p>
+          <h2 class="card__title mt-2">按关键词找人</h2>
+          <p class="card__sub" id="au-sub">读取中…</p>
+        </div>
+        <div class="au__tools">
+          <label class="field au__search">
+            <span class="sr-only">按用户名或邮箱查询</span>
+            <input class="input" id="au-search" type="search" autocomplete="off" placeholder="用户名 / 邮箱 / ID / 身份">
+          </label>
+          <div class="seg" id="au-role" role="tablist" aria-label="按身份筛选">
+            <button class="seg__item" type="button" role="tab" data-value="" aria-selected="true">全部</button>
+            <button class="seg__item" type="button" role="tab" data-value="root" aria-selected="false">首位</button>
+            <button class="seg__item" type="button" role="tab" data-value="admin" aria-selected="false">管理员</button>
+            <button class="seg__item" type="button" role="tab" data-value="user" aria-selected="false">普通</button>
+          </div>
+        </div>
+      </div>
+
+      <div id="au-pager" hidden></div>
+
+      <div class="table-scroll">
+        <table class="tbl tbl--stack">
+          <thead>
+            <tr>
+              <th>用户名</th><th>身份</th><th>积分</th><th>Key</th>
+              <th>注册时间</th><th>最后活动</th><th class="actions">操作</th>
+            </tr>
+          </thead>
+          <tbody id="au-body">
+            <tr><td colspan="7" class="dim small">读取中…</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div id="au-pager-foot" hidden></div>
+
+      <p class="tiny dim mt-3 mb-0">首位管理员可以调整身份；被取消管理员的人，其永久 Key 会退回限时状态。删除账号会连带清理其 Key、令牌与用量记录。</p>
+    </div>
+  </div>
+</section>

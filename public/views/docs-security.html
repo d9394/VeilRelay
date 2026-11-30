@@ -1,0 +1,63 @@
+<section class="section docs-page">
+  <div class="wrap">
+    <div class="docs">
+      <aside class="docs__side">
+        <div class="docs__pages" id="docs-pages" role="navigation" aria-label="文档分页"></div>
+        <div class="docs__toc" id="docs-toc" role="navigation" aria-label="本页目录">
+          <p class="docs__toc-title">本页</p>
+          <div class="docs__toc-list table-scroll" id="docs-toc-list"></div>
+        </div>
+      </aside>
+
+      <article class="doc">
+        <header class="docs__intro">
+          <p class="eyebrow">文档 · 安全与答疑</p>
+          <h1>安全承诺与常见问题</h1>
+          <p class="lead">
+            本页说明密钥如何保存、谁可以解开、日志记录哪些内容，并列出常见问题。
+          </p>
+        </header>
+
+        <h2 id="security">安全承诺</h2>
+        <div class="docs__promises">
+          <div class="docs__promise">
+            <p class="docs__promise-k">AES-256-GCM</p>
+            <p class="small dim">上游 key 与地址加密保存，每条密文带自校验标记，被改动一定解不开。</p>
+          </div>
+          <div class="docs__promise">
+            <p class="docs__promise-k">slug 派生</p>
+            <p class="small dim">解封钥匙由你的 slug 现场算出，库里只有 <span class="mono">sha256(slug + pepper)</span>，没有 slug 就没有明文。</p>
+          </div>
+          <div class="docs__promise">
+            <p class="docs__promise-k">不落盘</p>
+            <p class="small dim">对话内容不写库、不进日志，只留计费需要的用量数字；日志隐去关键字段。</p>
+          </div>
+        </div>
+        <ul>
+          <li>上游 key 与地址使用 <b>AES-256-GCM</b> 加密保存；解封用的钥匙由你的 slug 现场算出，不存盘、不进日志。</li>
+          <li>每条密文都带自校验标记，换了 slug 一定解不开，撞库也拿不到东西。</li>
+          <li>库里只有口令的 <code>sha256(slug + pepper)</code> 哈希；<b>没有 slug 就没有明文</b>，连平台自己也无法还原。</li>
+          <li>登录状态和访问令牌只保存指纹（<code>HMAC-SHA256</code>）与末 4 位，原文只在签发时出现一次。</li>
+          <li><b>不记录任何对话内容</b>，只记用量数字用于计量。</li>
+          <li>日志会隐去 slug、真 key、鉴权头、请求体和密码；IP 只留一段加盐指纹的前 16 位。</li>
+          <li>上游地址会检查是不是内网或保留地址；域名解析失败时按不安全处理。</li>
+          <li>上游是否留存请求内容不在我们的控制范围内，请阅读供应商条款。</li>
+        </ul>
+
+        <h2 id="faq">常见问题</h2>
+        <h3>为什么要收积分？</h3>
+        <p>积分用于限制滥用：创建 Key 需 10 积分，一次签到即可满足；邀请码需 100 积分，用于约束邀请扩散。</p>
+        <h3>忘记 slug 怎么办？</h3>
+        <p>无法找回：平台只保存哈希。需删除该 Key 后重建（会再次消耗积分）。</p>
+        <h3>创建后能改上游地址吗？</h3>
+        <p>不能直接改（换地址要用原始 key 重新加密）。可以凭 slug 取回当前地址，换地址请删除后重建。</p>
+        <h3>为什么看不到对话内容？</h3>
+        <p>计量只需要用量数字；请求与响应正文读取后即丢弃，既节省存储，也减少一次泄露风险。</p>
+        <h3>接口报 404 not_an_ai_endpoint 是什么意思？</h3>
+        <p>说明这个请求没有落在 AI 端点上（例如直接访问了托管地址的根路径），或者上游返回的其实是网页。平台不会把这类请求转给上游，也不会把 HTML 透传给你，详见「协议与调用」里的说明。</p>
+      </article>
+    </div>
+
+    <div class="docs__pager" id="docs-pager"></div>
+  </div>
+</section>

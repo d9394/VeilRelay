@@ -1,0 +1,139 @@
+<section class="section docs-page">
+  <div class="wrap">
+    <div class="docs">
+      <aside class="docs__side">
+        <div class="docs__pages" id="docs-pages" role="navigation" aria-label="管理员文档分页"></div>
+        <div class="docs__toc" id="docs-toc" role="navigation" aria-label="本页目录">
+          <p class="docs__toc-title">本页</p>
+          <div class="docs__toc-list table-scroll" id="docs-toc-list"></div>
+        </div>
+      </aside>
+
+      <article class="doc">
+        <header class="docs__intro">
+          <p class="eyebrow">文档 · 管理员文档</p>
+          <h1>管理员文档</h1>
+          <p class="lead">
+            本页面向站点管理员与部署者，说明站点初始化、发信配置、身份与权限、管理员接口与运行参数。
+            普通用户的使用说明见 <a class="link" href="/docs">使用文档</a>。
+          </p>
+          <div class="pill-row docs__pills">
+            <span class="badge badge--accent">仅管理员可见</span>
+            <span class="badge">站点初始化</span>
+            <span class="badge">发信配置</span>
+            <span class="badge">权限管理</span>
+          </div>
+        </header>
+
+        <h2 id="init">站点初始化与首位管理员</h2>
+        <ul>
+          <li>站点还没有任何账号时，打开 <code>/register</code> 会进入初始化流程：创建该账号的用户名可自选，密码至少 8 位。</li>
+          <li>初始化创建的账号为<b>首位管理员</b>，角色不可被取消或删除，也不能被其他管理员删除账号。</li>
+          <li>首位管理员可任命管理员、创建永久 Key、免费发放邀请码，并修改发信配置。</li>
+          <li>初始化完成后，后续账号一律凭邀请码注册，注册后的身份固定为普通用户，不能凭邀请码提权。</li>
+          <li>建议初始化后立即为该账号绑定邮箱，并完成下述发信配置，否则注册、找回密码与邮箱绑定都无法使用邮箱验证。</li>
+        </ul>
+
+        <h2 id="mail">邮箱验证码（SMTP）</h2>
+        <p>
+          发信配置决定全站的注册、找回密码与邮箱绑定通道，只有<b>首位管理员</b>可以修改；其他管理员可以查看说明，但不能保存配置或发送测试邮件。
+        </p>
+        <ol class="steps">
+          <li>打开「站点管理 → 邮箱验证码（SMTP）」。</li>
+          <li>填写 SMTP 服务器、端口与加密方式（STARTTLS 587 / SSL 465 / 不加密 25），以及账号、口令、发件人邮箱与显示名。</li>
+          <li>勾选「启用邮箱验证码」并保存。口令加密保存，接口不回显；留空表示不修改现有口令。</li>
+          <li>点「发送测试邮件」确认链路；连接失败与认证失败会分别指出卡在哪个阶段。</li>
+        </ol>
+        <ul>
+          <li>启用后，注册必须填写邮箱并完成 6 位验证码校验；已有账号可自行绑定、换绑、解绑邮箱；绑定邮箱的账号可用验证码登录与重置密码。</li>
+          <li>验证码邮件同时提供 HTML 与纯文本两个版本：HTML 与站点同风格，不含外部图片与字体，纯文本版保证老客户端可读。</li>
+          <li>关闭开关后，注册回到邀请码流程，<code>/reset</code> 会直接说明站点未启用邮件服务。</li>
+        </ul>
+
+        <h2 id="codes">积分兑换码</h2>
+        <p>在「站点管理 → 积分兑换码」中填写四项后点「生成兑换码」，新码会自动复制到剪贴板。</p>
+        <ul>
+          <li><b>积分数</b>：面额不限，只接受大于 0 的整数。</li>
+          <li><b>可使用次数</b>：填 <code>0</code> 表示不限次数；填 1 表示只可兑换一次。</li>
+          <li><b>有效期</b>：1 天、7 天、30 天，或「永不过期」（填 0）。</li>
+          <li><b>备注</b>：可选，仅供管理员辨认，例如「新年活动」。</li>
+          <li>列表显示每个码的面额、已用次数、状态（可用 / 已用完 / 已过期 / 已撤销）与到期时间；点「撤销」立即作废，撤销后不可再兑换。</li>
+          <li>同一个码每位用户只能兑换一次，不限次数的码同样适用。</li>
+        </ul>
+
+        <h2 id="users">身份与账号管理</h2>
+        <div class="table-scroll">
+          <table class="tbl tbl--stack">
+            <thead><tr><th>身份</th><th>怎么来的</th><th>能做什么</th></tr></thead>
+            <tbody>
+              <tr>
+                <td data-label="身份"><span class="badge badge--root">首位管理员</span></td>
+                <td data-label="怎么来的">站点初始化时创建，全站只有一位</td>
+                <td data-label="能做什么">不可被取消或删除；可任命管理员；可建永久 Key；可修改发信配置</td>
+              </tr>
+              <tr>
+                <td data-label="身份"><span class="badge badge--admin">管理员</span></td>
+                <td data-label="怎么来的">由首位管理员任命</td>
+                <td data-label="能做什么">可建永久 Key；免积分发放邀请码；可删除普通用户；可发放积分兑换码</td>
+              </tr>
+              <tr>
+                <td data-label="身份"><span class="badge badge--user">普通用户</span></td>
+                <td data-label="怎么来的">凭邀请码注册</td>
+                <td data-label="能做什么">Key 最长 7 天；签到攒积分；可用兑换码增加积分</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <ul>
+          <li>用户列表在 <code>/admin/users</code>：可按用户名、邮箱、ID 或身份查询，并调整身份、删除账号。首位管理员可操作全部账号，其他管理员只能查看。</li>
+          <li>删除账号会连带清理该账号的 Key、访问令牌与用量记录，不能恢复。</li>
+          <li>被取消管理员身份的人，其永久 Key 会自动降为最长 7 天。</li>
+          <li>「清理不活跃账号」按 365 天门槛执行：只清理 365 天内没有调用过任何 Key 的普通用户，管理员账号不受影响。</li>
+        </ul>
+
+        <h2 id="api">管理员接口</h2>
+        <p>以下接口要求管理员身份，鉴权方式与用户接口一致（<code>Authorization: Bearer &lt;token&gt;</code>）。</p>
+        <div class="table-scroll">
+          <table class="tbl tbl--stack">
+            <thead><tr><th>方法</th><th>路径</th><th>说明</th></tr></thead>
+            <tbody>
+              <tr><td class="mono" data-label="方法">GET</td><td class="mono" data-label="路径">/api/admin/status</td><td data-label="说明">站点概况（版本、用户与 Key 计数、运行时长、维护状态）</td></tr>
+              <tr><td class="mono" data-label="方法">GET</td><td class="mono" data-label="路径">/api/admin/users</td><td data-label="说明">账号列表，支持用户名、邮箱、ID 与身份筛选</td></tr>
+              <tr><td class="mono" data-label="方法">PATCH</td><td class="mono" data-label="路径">/api/admin/users/:name/(promote|demote)</td><td data-label="说明">任命 / 取消管理员（仅首位管理员）</td></tr>
+              <tr><td class="mono" data-label="方法">DELETE</td><td class="mono" data-label="路径">/api/admin/users/:name</td><td data-label="说明">删除账号并连带清理其 Key、令牌与用量</td></tr>
+              <tr><td class="mono" data-label="方法">POST</td><td class="mono" data-label="路径">/api/admin/maintenance</td><td data-label="说明">清理不活跃账号或过期数据</td></tr>
+              <tr><td class="mono" data-label="方法">GET/PUT</td><td class="mono" data-label="路径">/api/admin/mail</td><td data-label="说明">读取 / 修改 SMTP 发信配置（仅首位管理员）</td></tr>
+              <tr><td class="mono" data-label="方法">POST</td><td class="mono" data-label="路径">/api/admin/mail/test</td><td data-label="说明">发送测试邮件（仅首位管理员）</td></tr>
+              <tr><td class="mono" data-label="方法">POST/GET</td><td class="mono" data-label="路径">/api/admin/redeem-codes</td><td data-label="说明">生成 / 列出积分兑换码</td></tr>
+              <tr><td class="mono" data-label="方法">DELETE</td><td class="mono" data-label="路径">/api/admin/redeem-codes/:code</td><td data-label="说明">撤销积分兑换码</td></tr>
+              <tr><td class="mono" data-label="方法">POST/GET</td><td class="mono" data-label="路径">/api/admin/invites</td><td data-label="说明">免费生成 / 列出邀请码</td></tr>
+              <tr><td class="mono" data-label="方法">DELETE</td><td class="mono" data-label="路径">/api/admin/invites/:code</td><td data-label="说明">删除任意邀请码</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h2 id="runtime">运行参数与部署</h2>
+        <p>以下参数在启动服务时通过环境变量设置，普通用户不需要了解，也不在页面中提供修改入口。</p>
+        <div class="table-scroll">
+          <table class="tbl tbl--stack">
+            <thead><tr><th>变量</th><th>作用</th></tr></thead>
+            <tbody>
+              <tr><td class="mono" data-label="变量">PORT</td><td data-label="作用">监听端口，未设置时使用内置默认端口</td></tr>
+              <tr><td class="mono" data-label="变量">VEIL_MAX_BODY_MB</td><td data-label="作用">请求体上限，默认 64MB</td></tr>
+              <tr><td class="mono" data-label="变量">VEIL_AUTO_VERSION</td><td data-label="作用">设为 <code>0</code> 关闭「裸端点自动补版本段」</td></tr>
+              <tr><td class="mono" data-label="变量">VEIL_EDGE_PROFILE</td><td data-label="作用">边缘入口类型（如 <code>cloudflare</code>），决定取真实 IP 的方式</td></tr>
+              <tr><td class="mono" data-label="变量">VEIL_EXTRA_LISTENERS</td><td data-label="作用">额外汇听入口，例如 <code>frp-proxy@127.0.0.1:7391</code></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <ul>
+          <li>启动：<code>node server.js</code>；Windows 下可用 <code>start.bat</code>（前台）、<code>start-silent.vbs</code>（隐藏窗口，日志写入 <code>data/service.log</code>）与 <code>stop.bat</code> 停止服务。</li>
+          <li>数据：<code>data/veil.db</code>（SQLite，含账号、Key 密文、统计与文档）与 <code>data/.secret</code>（pepper）。备份需在停服后整目录复制 <code>data/</code>，缺少 <code>.secret</code> 时 slug 哈希失效，已托管的 Key 无法找回。</li>
+          <li>服务本身不提供 TLS。对外发布需在前置反向代理或隧道（Caddy / Nginx / Cloudflare / frp）终止 HTTPS。</li>
+        </ul>
+      </article>
+    </div>
+
+    <div class="docs__pager" id="docs-pager"></div>
+  </div>
+</section>

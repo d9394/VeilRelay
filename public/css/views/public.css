@@ -1,0 +1,123 @@
+/* 公开 Key 页（目录 + 我公开的 + 卡片） */
+.pub { padding-block: clamp(28px, 4vw, 48px) 0; }
+
+.pub__publish { margin-bottom: var(--sp-5); }
+
+.pub__toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--sp-3);
+  margin: var(--sp-5) 0 var(--sp-4);
+}
+.pub__search { flex: 1 1 220px; max-width: 360px; }
+
+/* 我公开的：一行一条，状态 + 地址 + 两个操作 */
+.pub__mine {
+  display: grid;
+  gap: var(--sp-2);
+  margin-bottom: var(--sp-5);
+  padding-bottom: var(--sp-4);
+  border-bottom: 1px solid var(--line);
+}
+.pub__mine > .eyebrow { margin-bottom: 0; }
+
+.pub-mine {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 10px 12px;
+  border: 1px solid var(--line);
+  border-radius: var(--r-md);
+  background: var(--surface);
+  transition: border-color var(--dur) var(--ease);
+}
+.pub-mine:hover { border-color: var(--line-2); }
+.pub-mine__main {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--sp-2);
+  min-width: 0;
+}
+.pub-mine__path { font-size: 12.5px; color: var(--text-2); }
+
+.pub__list { display: grid; gap: 14px; }
+/* 空态横跨整行：两列栅格里只占一列会看起来像漏了一块 */
+.pub__list > .empty { grid-column: 1 / -1; }
+@media (min-width: 1100px) {
+  .pub__list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+.pub-card {
+  display: grid;
+  gap: 12px;
+  padding: 16px;
+  border: 1px solid var(--line);
+  border-radius: var(--r-lg);
+  background: var(--surface);
+  transition: border-color var(--dur) var(--ease);
+  min-width: 0;
+}
+.pub-card:hover { border-color: var(--line-2); }
+
+.pub-card__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.pub-card__owner { font-size: 12.5px; color: var(--text-2); }
+.pub-card__note { margin: 0; font-size: 13px; color: var(--text-2); }
+
+.pub-card__url { display: grid; gap: 6px; min-width: 0; }
+.pub-card__url .field__label { margin: 0; }
+/* 地址要能看全：窄屏下允许换行（默认的 .code 是单行省略号，这里不想藏 slug） */
+.pub-card__url .code { align-items: flex-start; }
+.pub-card__url .code > span { white-space: normal; overflow-wrap: anywhere; word-break: break-word; }
+
+.pub-card__more {
+  border: 1px solid var(--line);
+  border-radius: var(--r-md);
+  padding: 10px 12px;
+}
+.pub-card__more summary {
+  cursor: pointer;
+  font-size: 12.5px;
+  color: var(--text-2);
+  list-style: none;
+}
+.pub-card__more summary::-webkit-details-marker { display: none; }
+.pub-card__more summary::before {
+  content: "+";
+  display: inline-block;
+  width: 14px;
+  color: var(--accent);
+  font-family: var(--font-mono);
+}
+.pub-card__more[open] summary::before { content: "−"; }
+.pub-card__more[open] summary { margin-bottom: var(--sp-2); }
+
+.pub-card__models { display: flex; flex-wrap: wrap; gap: 6px; }
+.pub-card__actions { display: flex; flex-wrap: wrap; gap: 6px; }
+
+/* 剩余额度：只剩「有上限」的维度才出现 */
+.pub-quota {
+  display: grid;
+  gap: 8px;
+  padding-top: 10px;
+  border-top: 1px solid var(--line);
+}
+.pub-quota__row { display: grid; gap: 5px; }
+.pub-quota__head {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 11.5px;
+  color: var(--muted);
+}
+.pub-quota__note { margin: 0; font-size: 11.5px; color: var(--muted); }

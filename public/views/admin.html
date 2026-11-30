@@ -1,0 +1,346 @@
+<section class="section section--tight admin">
+  <div class="wrap">
+    <div class="page-head">
+      <div>
+        <p class="eyebrow">admin</p>
+        <h1>站点管理</h1>
+        <p>站点用量、账号、邀请码与兑换码均在此管理；调整身份与删除账号需要二次确认。</p>
+      </div>
+      <div class="row row--tight">
+        <button class="btn btn--sm btn--ghost" id="admin-reload" type="button">
+          <span data-icon="refresh"></span><span>刷新</span>
+        </button>
+        <a class="btn btn--sm btn--ghost" href="/admin/docs">管理员文档</a>
+        <a class="btn btn--sm" href="/dashboard">回控制台</a>
+      </div>
+    </div>
+
+    <div class="callout callout--danger admin__deny" id="admin-deny" hidden>
+      <p class="strong mb-1">没有权限</p>
+      <p class="small mb-0">管理后台只对站点管理员开放。当前账号仍可以使用控制台、密钥页与游乐场。</p>
+    </div>
+
+    <div class="admin__body" id="admin-body">
+
+      <!-- 1. 站点概览 -->
+      <section class="card" id="admin-overview">
+        <div class="card__head">
+          <div>
+            <p class="eyebrow">概览</p>
+            <h2 class="card__title mt-2">站点概览</h2>
+            <p class="card__sub" id="admin-status-sub">读取中…</p>
+          </div>
+          <div class="row row--tight">
+            <span class="badge" id="admin-uptime">运行 —</span>
+            <span class="badge badge--muted" id="admin-maint-badge">维护 —</span>
+          </div>
+        </div>
+        <dl class="admin__kpis">
+          <div class="admin__kpi">
+            <dt class="admin__kpi-label">用户</dt>
+            <dd class="admin__kpi-value nums" id="admin-count-users">—</dd>
+            <dd class="admin__kpi-foot" id="admin-count-users-foot">—</dd>
+          </div>
+          <div class="admin__kpi">
+            <dt class="admin__kpi-label">托管 Key</dt>
+            <dd class="admin__kpi-value nums" id="admin-count-keys">—</dd>
+            <dd class="admin__kpi-foot" id="admin-count-keys-foot">—</dd>
+          </div>
+          <div class="admin__kpi">
+            <dt class="admin__kpi-label">邀请码</dt>
+            <dd class="admin__kpi-value nums" id="admin-count-invites">—</dd>
+            <dd class="admin__kpi-foot" id="admin-count-invites-foot">—</dd>
+          </div>
+          <div class="admin__kpi">
+            <dt class="admin__kpi-label">兑换码</dt>
+            <dd class="admin__kpi-value nums" id="admin-count-codes">—</dd>
+            <dd class="admin__kpi-foot" id="admin-count-codes-foot">—</dd>
+          </div>
+        </dl>
+        <div class="divider"></div>
+        <dl class="admin__kv" id="admin-status-kv"></dl>
+      </section>
+
+      <!-- 2. 平台统计 -->
+      <section class="card mt-5" id="admin-platform">
+        <div class="card__head admin__head">
+          <div>
+            <p class="eyebrow">用量</p>
+            <h2 class="card__title mt-2">平台统计</h2>
+            <p class="card__sub">全站 token 走势。曲线的桶只保留最近 30 天，总量取累计值。「输入」含缓存命中，缓存单列为其中一部分。</p>
+          </div>
+          <div class="seg admin__seg" id="admin-window" role="tablist" aria-label="统计窗口">
+            <button class="seg__item" type="button" role="tab" data-value="24h" aria-selected="true">24 小时</button>
+            <button class="seg__item" type="button" role="tab" data-value="3d" aria-selected="false">3 天</button>
+            <button class="seg__item" type="button" role="tab" data-value="7d" aria-selected="false">7 天</button>
+            <button class="seg__item" type="button" role="tab" data-value="all" aria-selected="false">全部</button>
+          </div>
+        </div>
+        <dl class="admin__totals" id="admin-totals">
+          <div class="admin__total"><dt class="admin__total-label">请求</dt><dd class="admin__total-value" id="admin-total-requests">—</dd></div>
+          <div class="admin__total"><dt class="admin__total-label">输入（含缓存）</dt><dd class="admin__total-value" id="admin-total-in">—</dd></div>
+          <div class="admin__total"><dt class="admin__total-label">输出</dt><dd class="admin__total-value" id="admin-total-out">—</dd></div>
+          <div class="admin__total"><dt class="admin__total-label">缓存</dt><dd class="admin__total-value" id="admin-total-cache">—</dd></div>
+          <div class="admin__total"><dt class="admin__total-label">花费</dt><dd class="admin__total-value" id="admin-total-cost">—</dd></div>
+        </dl>
+        <div class="admin__chart" id="admin-chart" role="img" aria-label="平台 token 趋势图">
+          <div class="admin__chart-ph">读取中…</div>
+        </div>
+        <div class="admin__legend">
+          <span class="admin__legend-item"><i class="admin__swatch"></i>输入 tokens（含缓存）</span>
+          <span class="admin__legend-item"><i class="admin__swatch admin__swatch--out"></i>输出 tokens</span>
+        </div>
+      </section>
+
+      <!-- 3. 用户（列表已拆到 /admin/users） -->
+      <section class="card mt-5" id="admin-users">
+        <div class="card__head admin__head">
+          <div>
+            <p class="eyebrow">用户</p>
+            <h2 class="card__title mt-2">用户管理</h2>
+            <p class="card__sub" id="admin-users-sub">读取中…</p>
+          </div>
+          <a class="btn btn--sm btn--primary" href="/admin/users">打开用户列表</a>
+        </div>
+        <p class="small dim mb-0">账号列表单独占一页：可以按用户名、邮箱、ID 或身份查询，并按每页条数翻页；调身份、删账号也都在那一页完成。</p>
+      </section>
+
+      <!-- 4. 邀请码 -->
+      <section class="card mt-5" id="admin-invites">
+        <div class="card__head admin__head">
+          <div>
+            <p class="eyebrow">邀请码</p>
+            <h2 class="card__title mt-2">邀请码</h2>
+            <p class="card__sub">管理员发放免费，普通用户发一枚需要 100 积分。每个码只能注册一次；「复制链接」得到 <span class="mono">/register?aff=…</span>，打开自动填入。</p>
+          </div>
+          <div class="row row--tight">
+            <select class="select admin__ttl" id="admin-invite-ttl" aria-label="邀请码有效期">
+              <option value="24">1 天</option>
+              <option value="72" selected>3 天</option>
+              <option value="168">7 天</option>
+              <option value="720">30 天</option>
+            </select>
+            <button class="btn btn--sm btn--primary" id="admin-invite-create" type="button">生成</button>
+          </div>
+        </div>
+        <div class="table-scroll admin__scroll">
+          <table class="tbl tbl--stack">
+            <thead>
+              <tr><th>邀请码</th><th>来源</th><th>到期</th><th>状态</th><th class="actions">操作</th></tr>
+            </thead>
+            <tbody id="admin-invites-body">
+              <tr><td colspan="5" class="dim small">读取中…</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div id="admin-invites-pager" hidden></div>
+      </section>
+
+      <!-- 5. 兑换码 -->
+      <section class="card mt-5" id="admin-codes">
+        <div class="card__head admin__head">
+          <div>
+            <p class="eyebrow">兑换码</p>
+            <h2 class="card__title mt-2">积分兑换码</h2>
+            <p class="card__sub">生成任意面额的积分码，用户在控制台自行兑换。可限定使用次数与有效期。</p>
+          </div>
+          <button class="btn btn--sm btn--ghost" id="admin-codes-reload" type="button">刷新列表</button>
+        </div>
+
+        <form id="admin-code-form" novalidate>
+          <div class="admin__form">
+            <div class="field">
+              <label class="field__label" for="admin-code-amount">积分数</label>
+              <input class="input" id="admin-code-amount" name="amount" type="number" min="1" step="1"
+                inputmode="numeric" autocomplete="off" placeholder="例如 500" required>
+            </div>
+            <div class="field">
+              <label class="field__label" for="admin-code-uses">可使用次数</label>
+              <input class="input" id="admin-code-uses" name="maxUses" type="number" min="0" step="1"
+                inputmode="numeric" autocomplete="off" value="1">
+              <span class="field__hint">0 = 不限次数；同一用户对同一个码只能兑换一次</span>
+            </div>
+            <div class="field">
+              <label class="field__label" for="admin-code-ttl">有效期</label>
+              <select class="select" id="admin-code-ttl" name="ttl">
+                <option value="24">1 天</option>
+                <option value="168">7 天</option>
+                <option value="720" selected>30 天</option>
+                <option value="0">永不过期</option>
+              </select>
+            </div>
+            <div class="field">
+              <label class="field__label" for="admin-code-note">备注（可选）</label>
+              <input class="input" id="admin-code-note" name="note" type="text" maxlength="60"
+                autocomplete="off" placeholder="例如：新年活动">
+            </div>
+          </div>
+          <div class="row row--tight mt-3">
+            <button class="btn btn--primary" id="admin-code-submit" type="submit">生成兑换码</button>
+            <span class="tiny dim">生成后会自动复制到剪贴板</span>
+          </div>
+        </form>
+
+        <div class="admin__result" id="admin-code-result" hidden>
+          <label class="field__label" for="admin-code-out">新生成的兑换码</label>
+          <div class="admin__result-row">
+            <input class="input mono" id="admin-code-out" type="text" readonly value="">
+            <button class="btn btn--sm btn--primary" id="admin-code-copy" type="button">复制</button>
+          </div>
+          <p class="tiny dim mt-2 mb-0" id="admin-code-meta"></p>
+        </div>
+
+        <div class="divider"></div>
+
+        <div class="row row--between mb-3">
+          <span class="small dim" id="admin-codes-sub">读取中…</span>
+          <span class="tiny dim">已撤销、用完或过期的码不能再被兑换</span>
+        </div>
+        <div class="table-scroll admin__scroll">
+          <table class="tbl tbl--stack">
+            <thead>
+              <tr><th>兑换码</th><th>积分</th><th>已用 / 上限</th><th>到期</th><th>状态</th><th class="actions">操作</th></tr>
+            </thead>
+            <tbody id="admin-codes-body">
+              <tr><td colspan="6" class="dim small">读取中…</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div id="admin-codes-pager" hidden></div>
+      </section>
+
+      <!-- 6. 发信（SMTP） -->
+      <section class="card mt-5" id="admin-mail">
+        <div class="card__head admin__head">
+          <div>
+            <p class="eyebrow">发信</p>
+            <h2 class="card__title mt-2">邮箱验证码（SMTP）</h2>
+            <p class="card__sub">接第三方 SMTP 发送注册、找回密码、绑定邮箱的验证码。<b>只有首位管理员</b>能改这里的配置；口令加密保存，不会回显。</p>
+          </div>
+          <span class="badge" id="admin-mail-badge">读取中…</span>
+        </div>
+
+        <div class="callout callout--danger" id="admin-mail-deny" hidden>
+          <p class="small mb-0">只有首位管理员可以修改发信配置。当前账号可以查看说明，但不能保存或发送测试邮件。</p>
+        </div>
+
+        <form id="admin-mail-form" novalidate>
+          <div class="admin__form">
+            <div class="field">
+              <label class="field__label" for="admin-mail-host">SMTP 服务器</label>
+              <input class="input" id="admin-mail-host" autocomplete="off" spellcheck="false" placeholder="smtp.example.com">
+            </div>
+            <div class="field">
+              <label class="field__label" for="admin-mail-port">端口</label>
+              <input class="input" id="admin-mail-port" type="number" min="1" max="65535" step="1"
+                inputmode="numeric" autocomplete="off" placeholder="587">
+            </div>
+            <div class="field">
+              <label class="field__label" for="admin-mail-secure">加密方式</label>
+              <select class="select" id="admin-mail-secure">
+                <option value="starttls" selected>STARTTLS（587）</option>
+                <option value="ssl">SSL / TLS（465）</option>
+                <option value="none">不加密（25）</option>
+              </select>
+            </div>
+            <div class="field">
+              <label class="field__label" for="admin-mail-user">账号（可选）</label>
+              <input class="input" id="admin-mail-user" autocomplete="off" spellcheck="false" placeholder="留空表示不认证">
+            </div>
+            <div class="field">
+              <label class="field__label" for="admin-mail-pass">口令</label>
+              <input class="input" id="admin-mail-pass" type="password" autocomplete="new-password"
+                placeholder="留空表示不修改">
+              <span class="field__hint" id="admin-mail-pass-hint">已保存的口令不会回显。</span>
+            </div>
+            <div class="field">
+              <label class="field__label" for="admin-mail-from">发件人邮箱</label>
+              <input class="input" id="admin-mail-from" type="email" autocomplete="off" spellcheck="false" placeholder="noreply@example.com">
+            </div>
+            <div class="field">
+              <label class="field__label" for="admin-mail-fromname">发件人名称</label>
+              <input class="input" id="admin-mail-fromname" autocomplete="off" placeholder="VeilRelay">
+            </div>
+            <div class="field">
+              <label class="field__label" for="admin-mail-timeout">超时（秒）</label>
+              <input class="input" id="admin-mail-timeout" type="number" min="3" max="60" step="1"
+                inputmode="numeric" autocomplete="off" placeholder="15">
+            </div>
+            <div class="field">
+              <label class="field__label" for="admin-mail-test-to">测试收件人</label>
+              <input class="input" id="admin-mail-test-to" type="email" autocomplete="off" spellcheck="false" placeholder="you@example.com">
+            </div>
+          </div>
+
+          <div class="row row--between mt-3">
+            <label class="checkbox">
+              <input type="checkbox" id="admin-mail-enabled">
+              <span>启用邮箱验证码</span>
+            </label>
+            <div class="row row--tight">
+              <button class="btn" id="admin-mail-test" type="button">发送测试邮件</button>
+              <button class="btn btn--primary" id="admin-mail-save" type="submit">保存配置</button>
+            </div>
+          </div>
+          <p class="msg" id="admin-mail-msg" role="status" aria-live="polite"></p>
+        </form>
+
+        <div class="divider"></div>
+        <dl class="admin__kv admin__kv--single" id="admin-mail-kv"></dl>
+        <p class="tiny dim mt-3 mb-0" id="admin-mail-note">启用后，注册必须填写邮箱并完成验证码校验；用户可在控制台自行换绑，并用已绑定邮箱找回密码。</p>
+      </section>
+
+      <!-- 7. 维护 -->
+      <section class="card mt-5" id="admin-maintenance">
+        <div class="card__head admin__head">
+          <div>
+            <p class="eyebrow">维护</p>
+            <h2 class="card__title mt-2">维护与清理</h2>
+            <p class="card__sub">过期数据平时按周期自动清理，这里可以立刻跑一次。兑换码会清掉已撤销、已过期与已用尽的记录。</p>
+          </div>
+          <button class="btn btn--sm btn--primary" type="button" data-act="maint" data-task="all">立即清理</button>
+        </div>
+        <div class="admin__maint">
+          <dl class="admin__kv admin__kv--single" id="admin-maint-kv">
+            <div><dt>自动清理</dt><dd>—</dd></div>
+          </dl>
+          <div class="stack">
+            <p class="eyebrow mb-1">单项操作</p>
+            <div class="row row--tight">
+              <button class="btn btn--sm" type="button" data-act="maint" data-task="cleanup-expired">清理过期 Key</button>
+              <button class="btn btn--sm" type="button" data-act="maint" data-task="prune-tokens">清理过期令牌</button>
+              <button class="btn btn--sm" type="button" data-act="maint" data-task="prune-invites">清理已用邀请码</button>
+              <button class="btn btn--sm" type="button" data-act="maint" data-task="prune-redeem-codes">清理失效兑换码</button>
+              <button class="btn btn--sm" type="button" data-act="maint" data-task="prune-email-codes">清理失效验证码</button>
+              <button class="btn btn--sm" type="button" data-act="maint" data-task="cleanup-users">清理不活跃账号</button>
+              <button class="btn btn--sm btn--ghost" type="button" data-act="maint" data-task="flush">立即保存</button>
+            </div>
+            <p class="tiny dim mb-0" id="admin-maint-last">上次运行：—</p>
+            <p class="tiny dim mb-0">不活跃账号指 365 天没有调用过任何 Key 的普通用户，管理员账号不会被清理。</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="card mt-5" id="admin-redpacket">
+        <div class="card__head admin__head">
+          <div>
+            <p class="eyebrow">红包</p>
+            <h2 class="card__title mt-2">未使用地址回收</h2>
+            <p class="card__sub">领取后一直没有被调用的地址，超过这么多小时就自动删除；调用过的不再回收，只按各自到期时间失效。0 = 关闭，留空 = 用默认值（1 小时）。保存后立即生效，不需要重启服务。</p>
+          </div>
+          <span class="badge" id="admin-rp-idle-badge">读取中…</span>
+        </div>
+        <div class="row row--tight">
+          <label class="field">
+            <span class="field__label">小时（0–24）</span>
+            <input class="input" id="admin-rp-idle" type="number" min="0" max="24" step="1" inputmode="numeric" placeholder="默认 1">
+          </label>
+          <button class="btn btn--primary" id="admin-rp-idle-save" type="button">保存</button>
+          <button class="btn btn--sm btn--ghost" id="admin-rp-idle-reset" type="button">恢复默认</button>
+        </div>
+        <p class="tiny dim mt-3 mb-0" id="admin-rp-idle-note">只有真正计入调用的请求才算用过（拉取模型清单不算）；用过一次的地址不再回收。</p>
+      </section>
+
+    </div>
+  </div>
+</section>
